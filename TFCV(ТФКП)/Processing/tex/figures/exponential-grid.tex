@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\draw[axis] (-1.5,0)--(1.5,0) node[right] {$x$};
+\draw[axis] (0,-1.05)--(0,1.1) node[above] {$y$};
+\foreach \x in {-.8,.45,1.02}{\draw[accent] (\x,-.83)--(\x,.83);}
+\foreach \y in {-.58,.43,.71}{\draw[guide] (-1.1,\y)--(1.16,\y);}
+\draw[axis] (2,0)--(3.28,0) node[midway,above] {$e^z$};
+\begin{scope}[xshift=5.1cm]
+\draw[axis] (-1.4,0)--(1.57,0);
+\draw[axis] (0,-1.4)--(0,1.46);
+\foreach \r in {.34,.74,1.18}{\draw[accent] (0,0) circle (\r);}
+\foreach \a in {-47,34,59}{\draw[guide] (0,0)--(\a:1.36);}
+\end{scope}
+\end{tikzpicture}

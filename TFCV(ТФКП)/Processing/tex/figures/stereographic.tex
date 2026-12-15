@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+ \coordinate (O) at (0,0);
+ \coordinate (N) at (0,2.8);
+ \coordinate (P) at (3.2,-.42);
+ \coordinate (Q) at ($(N)!.448!(P)$);
+ \draw[axis] (O)--(-1.6,-.92) node[below] {$x$};
+ \draw[axis] (O)--(3.55,0) node[right] {$y$};
+ \draw[axis] (O)--(0,3.28) node[above] {$\zeta$};
+ \draw (0,1.4) circle (1.4);
+ \draw[densely dashed] (1.4,1.4) arc[start angle=0,end angle=180,x radius=1.4,y radius=.34];
+ \draw (-1.4,1.4) arc[start angle=180,end angle=360,x radius=1.4,y radius=.34];
+ \draw[accent] (N)--(P);
+ \fill (N) circle (1.4pt) node[above left] {$N=(0,0,1)$};
+ \fill (Q) circle (1.4pt) node[right] {$(\xi,\eta,\zeta)$};
+ \fill (P) circle (1.4pt) node[below] {$(x,y,0)$};
+\end{tikzpicture}

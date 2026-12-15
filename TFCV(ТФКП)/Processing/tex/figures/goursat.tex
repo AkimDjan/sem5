@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+ \draw (1.36,.8) ellipse (2.05 and 1.44);
+ \node at (2.94,1.38) {$D$};
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (2.72,-.02);
+ \coordinate (C) at (1.21,1.96);
+ \coordinate (M) at ($(A)!.5!(B)$);
+ \coordinate (N) at ($(B)!.5!(C)$);
+ \coordinate (P) at ($(C)!.5!(A)$);
+ \draw[oriented] (A)--(B)--(C)--cycle;
+ \draw (M)--(N)--(P)--cycle;
+ \fill[blue!8] (M)--(N)--(P)--cycle;
+ \draw[accent] (M)--(N)--(P)--cycle;
+ \draw[accent,thin] ($(M)!.5!(N)$)--($(N)!.5!(P)$)--($(P)!.5!(M)$)--cycle;
+ \fill (1.35,.66) circle (1.2pt) node[right] {$z_0$};
+ \node at (.33,-.29) {$T_0$};
+\end{tikzpicture}

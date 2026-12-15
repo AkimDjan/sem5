@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+ \draw[accent] (0,0) ellipse (2.35 and 1.33);
+ \draw[math vector,accent] ({2.35*cos(25)},{1.33*sin(25)})
+   arc[start angle=25,end angle=58,x radius=2.35,y radius=1.33];
+ \node[accent,right] at (2.35,0) {$\partial D$};
+ \foreach \x/\y/\j in {-1.13/.38/1,.92/.45/2,-.22/-.56/N} {
+   \draw (\x,\y) circle (.31);
+   \draw[math vector] ({\x-.155},{\y+.268}) arc[start angle=120,end angle=72,radius=.31];
+   \fill (\x,\y) circle (1.1pt) node[below] {$z_{\j}$};
+ }
+ \node at (1.48,-.49) {$D$};
+\end{tikzpicture}

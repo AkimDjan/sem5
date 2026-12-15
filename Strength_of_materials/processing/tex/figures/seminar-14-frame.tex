@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1.75cm,y=1.55cm,font=\small]
+\pinbelow{-.9}{0}\pinabove{.51}{.86}\pinabove{2}{.85}
+\draw[thick] (-.9,0)--(0,0) (.51,.86)--(1,0) (2,0)--(2,.85);
+\draw[thick,fill=gray!15] (0,-.12) rectangle (2,.12);
+\foreach \x/\labelx in {0/O,1/A,2/B} \fill (\x,0) circle (.023) node[below right] {$\labelx$};
+\draw[->,thick] (1.5,0)--(1.5,-.55) node[below] {$P$};
+\node[left] at (.75,.50) {$2$};\node[right] at (2,.48) {$3$};
+\node[above] at (-.5,0) {$1$};\node[above left] at (1,.01) {$\alpha$};
+\draw[thin] (0,-.82)--(2,-.82);
+\foreach \x in {0,1,1.5,2} \draw (\x,-.78)--(\x,-.86);
+\node[below] at (.5,-.82) {$\ell$};
+\foreach \x in {1.25,1.75} \node[below] at (\x,-.82) {$\ell/2$};
+\end{tikzpicture}

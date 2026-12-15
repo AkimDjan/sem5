@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+ \fill[blue!6,even odd rule] (0,0) circle (1.8) (0,0) circle (.37);
+ \draw[guide] (0,0) circle (1.8) (0,0) circle (.37);
+ \draw[accent] (0,0) circle (1.47);
+ \draw (0,0) circle (.67);
+ \draw[math vector,accent] (32:1.47) arc[start angle=32,end angle=58,radius=1.47];
+ \draw[math vector] (25:.67) arc[start angle=25,end angle=-25,radius=.67];
+ \node[accent,right] at (1.52,.31) {$C_s$};
+ \node[below] at (0,-.67) {$C_r$};
+ \fill (0,0) circle (1.2pt) node[below] {$a$};
+ \fill (-.62,.8) circle (1.2pt) node[above right] {$z$};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=1.2]
+ \foreach \a in {.6,1.13,1.66} {
+   \draw[accent,domain=-.72:.72,samples=45] plot ({sqrt(\a+\x*\x)},\x);
+ }
+ \foreach \b in {-.58,0,.58} {
+   \draw[domain=.71:1.66,samples=45] plot (\x,{\b/(2*\x)});
+ }
+ \node[accent,right] at (1.47,.70) {$u=\mathrm{const}$};
+ \node[right] at (1.66,.175) {$v=\mathrm{const}$};
+ \fill ({sqrt(1.13)},0) circle (1.1pt);
+\end{tikzpicture}

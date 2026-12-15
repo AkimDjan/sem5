@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1.64cm,y=.95cm,font=\small]
+\fixedend{0}{.61}{-1}
+\draw[thick] (0,.40)--(1,.40)--(1,.21)--(3,.21)
+ (0,-.40)--(1,-.40)--(1,-.21)--(3,-.21);
+\draw[dashed] (2,-.5)--(2,.53);
+\node at (.47,-.64) {Кольцо};\node at (1.47,-.64) {Круг};
+\node at (2.47,-.64) {Прямоугольник};
+\foreach \x in {1.2,1.43,1.66,1.89}
+ {\node at (\x,.39) {$\odot$};\node at (\x,-.39) {$\otimes$};}
+\node[above] at (1.53,.54) {$m$};
+\node[above right] at (3,.21) {$2ma$};
+\begin{scope}[yshift=-1.82cm]
+\plotaxis{3.42}{M_k/(ma)}{1,2,3}
+\draw[thick] (0,-.34)--(1,-.34)--(2,-.68)--(3,-.68);
+\node[below] at (.49,-.34) {$-1$};\node[below] at (2.47,-.67) {$-2$};
+\end{scope}
+\begin{scope}[xshift=6.35cm]
+\plotaxis{3.39}{|\tau|/(ma/d^3)}{1,2,3}
+\draw[thick] (0,.12)--(1,.12)--(1,.38)--(2,.77)--(2,.31)--(3,.31);
+\node[above] at (.48,.12) {$1{,}59$};\node[above] at (2,.76) {$10{,}19$};
+\node[above] at (2.53,.31) {$4{,}07$};
+\end{scope}
+\begin{scope}[xshift=6.35cm,yshift=-1.82cm]
+\plotaxis{3.39}{Gd^4\varphi/(ma^2)}{1,2,3}
+\draw[thick] (0,0)--(1,-.051);
+\draw[thick,domain=1:2,samples=30] plot (\x,{-.032*(1.5915+10.1859*((\x-1)+(\x-1)^2/2))});
+\draw[thick] (2,-.54)--(3,-.68);
+\node[right] at (3,-.68) {$-21{,}24$};
+\end{scope}
+\end{tikzpicture}

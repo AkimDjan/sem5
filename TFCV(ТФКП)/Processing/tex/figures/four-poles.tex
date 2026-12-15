@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+ \draw[axis] (-1.57,0)--(1.6,0) node[right] {$x$};
+ \draw[axis] (0,-1.57)--(0,1.62) node[above] {$y$};
+ \draw[accent,oriented] (0,0) circle (1.3);
+ \node[accent,right] at (1.1,1.06) {$|z|=2$};
+ \foreach \ang/\lab/\place in {0/{1}/{below right},90/{i}/{above left},180/{-1}/{below left},270/{-i}/{below left}}{
+   \fill (\ang:.65) circle (1.3pt) node[\place] {$\lab$};
+ }
+\end{tikzpicture}

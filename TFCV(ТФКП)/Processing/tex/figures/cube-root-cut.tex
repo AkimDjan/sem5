@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+ \draw[axis] (-2.08,0)--(2.54,0) node[right] {$x$};
+ \draw[axis] (0,-1.95)--(0,1.96) node[above] {$y$};
+ \draw[accent] (8:1.72) arc[start angle=8,end angle=352,radius=1.72];
+ \draw[accent] (345:.43) arc[start angle=345,end angle=15,radius=.43];
+ \draw[math vector,accent] (15:.43)--(8:1.72);
+ \draw[math vector,accent] (352:1.72)--(345:.43);
+ \draw[math vector,accent] (50:1.72) arc[start angle=50,end angle=69,radius=1.72];
+ \draw[math vector,accent] (170:.43) arc[start angle=170,end angle=117,radius=.43];
+ \fill (-.96,0) circle (1.3pt) node[below] {$-1$};
+ \node[accent,right] at (1.62,-.7) {$C_R$};
+ \node[accent,above left] at (-.28,.34) {$C_\rho$};
+ \node[above] at (1.98,.16) {$t+i0$};
+ \node[below] at (1.98,-.16) {$t-i0$};
+\end{tikzpicture}

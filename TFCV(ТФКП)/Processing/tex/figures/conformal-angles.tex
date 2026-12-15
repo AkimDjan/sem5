@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+ \draw (0,0) circle (.85);
+ \draw[math vector,accent] (0,0)--(18:.7) node[right] {$dz_1$};
+ \draw[math vector,accent] (0,0)--(78:.65) node[above] {$dz_2$};
+ \draw (18:.31) arc (18:78:.31);
+ \draw[axis] (1.45,0)--(3.24,0) node[midway,above] {$w$};
+ \begin{scope}[xshift=4.61cm,rotate=28]
+ \draw (0,0) circle (1.08);
+ \draw[math vector,accent] (0,0)--(18:.89) node[right] {$dw_1$};
+ \draw[math vector,accent] (0,0)--(78:.83) node[above] {$dw_2$};
+ \draw (18:.36) arc (18:78:.36);
+ \end{scope}
+\end{tikzpicture}

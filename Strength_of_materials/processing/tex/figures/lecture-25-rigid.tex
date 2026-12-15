@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small]
+\draw[fill=gray!14,thick] (0,-.13) rectangle (4.3,.13);
+\pinbelow{0}{0}\pinbelow{2.15}{-1.34}
+\draw[thick] (2.15,0)--(2.15,-1.34);
+\draw[->,thick] (4.3,0)--(4.3,.85) node[above] {$P$};
+\node[right] at (2.17,-.78) {$\ell,EF$};
+\foreach \x/\n in {1.08/\ell,3.22/\ell} \node[below] at (\x,-1.65) {$\n$};
+\draw (0,-1.64)--(4.3,-1.64);
+\foreach \x in {0,2.15,4.3} \draw (\x,-1.55)--(\x,-1.72);
+\begin{scope}[xshift=6cm]
+\draw[thick] (0,0)--(4.05,0);
+\draw[->,thick] (0,0)--(.62,0) node[above] {$R_x$};
+\draw[->,thick] (0,0)--(0,.83) node[above] {$R_y$};
+\draw[->,thick] (2.02,0)--(2.02,-.91) node[below] {$N$};
+\draw[->,thick] (4.05,0)--(4.05,.86) node[above] {$P$};
+\end{scope}
+\end{tikzpicture}

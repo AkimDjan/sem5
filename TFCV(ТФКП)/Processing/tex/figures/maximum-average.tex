@@ -1,0 +1,23 @@
+\begin{tikzpicture}
+ \draw[axis] (0,0)--(5,0) node[right] {$\varphi$};
+ \draw[axis] (0,0)--(0,1.74) node[above] {$|f|$};
+ \draw[guide] (0,1.4) node[left] {$M$}--(4.72,1.4);
+ \draw[guide] (0,.78) node[left] {$M-\eta$}--(3.2,.78);
+ \draw[accent] (0,1.23) .. controls (1.24,1.39) and (1.47,1.32) .. (1.95,.75)
+               .. controls (2.38,.28) and (2.86,.33) .. (3.2,.76)
+               .. controls (3.71,1.36) and (4.25,1.28) .. (4.72,1.23);
+ \foreach \p/\l in {1.95/{\varphi_0-\delta},3.2/{\varphi_0+\delta},4.72/{2\pi}} {
+  \draw[guide] (\p,0) node[below] {$\l$}--(\p,.73);
+ }
+ \begin{scope}[xshift=7.8cm,yshift=.72cm]
+  \draw (0,0) ellipse (2.05 and .86);
+  \node at (1.66,.37) {$D$};
+  \foreach \x in {-1.33,-.95,-.57,-.19,.19,.57,.95}{
+    \draw[accent] (\x,0) circle (.41);
+  }
+  \draw[guide] (-1.33,0)--(.95,0);
+  \fill (-1.33,0) circle (1.1pt) node[below] {$z_0$};
+  \fill (.95,0) circle (1.1pt) node[below] {$z_1$};
+ \end{scope}
+\end{tikzpicture}
+

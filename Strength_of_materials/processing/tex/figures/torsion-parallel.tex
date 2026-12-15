@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1.35cm,y=.84cm,font=\small]
+\fixedend{0}{.99}{-1}
+\draw[very thick] (0,.68)--(3.3,.68) (0,-.68)--(3.3,-.68);
+\draw[thick] (0,.23)--(3.3,.23) (0,-.23)--(3.3,-.23);
+\draw[fill=gray!25] (3.3,-.81) rectangle (3.5,.81);
+\draw[->] (3.7,.36) arc[start angle=-90,end angle=210,radius=.34];
+\node[above] at (3.75,1.08) {$m\ell$};
+\draw[<->] (0,-1.05)--(3.4,-1.05) node[midway,below] {$\ell$};
+\begin{scope}[xshift=7.7cm,x=.91cm,y=.91cm]
+\draw[thick] (0,0) circle (1) circle (.95);
+\draw[fill=gray!25] (-.25,-.5) rectangle (.25,.5);
+\node at (0,-1.34) {Сечение};
+\end{scope}
+\end{tikzpicture}

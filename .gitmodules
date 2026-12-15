@@ -1,0 +1,4 @@
+[submodule "Physics_Labs"]
+	path = Physics_Labs
+	url = https://github.com/AkimDjan/physics-5th-semester.git
+	branch = lab-346-defense

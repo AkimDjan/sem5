@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+ \coordinate (X) at (0,0);
+ \coordinate (Y) at (1.46,1.1);
+ \coordinate (Z) at (3.15,0);
+ \draw[accent] (X) to[bend right=9] node[above left] {$\Gamma_{xy}$} (Y)
+  to[bend left=12] node[above right] {$\Gamma_{yz}$} (Z);
+ \draw[guide] (X) to[bend right=16] node[below] {$\Gamma_{xz}$} (Z);
+ \fill (X) circle (1.2pt) node[left] {$x$};
+ \fill (Y) circle (1.2pt) node[above] {$y$};
+ \fill (Z) circle (1.2pt) node[right] {$z$};
+\end{tikzpicture}

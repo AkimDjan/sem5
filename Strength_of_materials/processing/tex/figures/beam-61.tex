@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=2.45cm,y=1.12cm,font=\small]
+\draw[thick] (0,0)--(2,0);\pinbelow{0}{0}\pinbelow{2}{0}
+\draw[thick] (0,.55)--(1,.55);
+\foreach \x in {.08,.24,.40,.56,.72,.88} \draw[->] (\x,.55)--(\x,.04);
+\node[above] at (.44,.55) {$q$};
+\draw[->,thick] (1.14,.04) arc[start angle=0,end angle=288,radius=.20]
+ node[below right] {$qa^2$};
+\node[below] at (.50,-.36) {$a$};\node[below] at (1.51,-.36) {$a$};
+\begin{scope}[yshift=-1.66cm]
+\plotaxis{2.32}{Q_y/(qa)}{1,2}
+\draw[thick] (0,.75)--(1,.15)--(2,.15);
+\node[above right] at (0,.72) {$5/4$};
+\node[above] at (1.52,.15) {$1/4$};
+\end{scope}
+\begin{scope}[yshift=-3.49cm]
+\plotaxis{2.32}{M_z/(qa^2)}{1,2}
+\draw[thick,domain=0:1,samples=35] plot (\x,{1.25*\x-.5*\x^2});
+\draw[thick] (1,.75)--(1,-.25)--(2,0);
+\node[above] at (1,.75) {$3/4$}; \node[below] at (1,-.25) {$-1/4$};
+\end{scope}
+\end{tikzpicture}

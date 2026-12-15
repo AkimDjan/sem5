@@ -1,0 +1,64 @@
+
+\documentclass[11pt,a4paper]{article}
+\input{processing/tex/common/preamble}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\geometry{top=17mm,bottom=18mm,left=19mm,right=19mm}
+\definecolor{inkblue}{HTML}{183954}
+\definecolor{accent}{HTML}{27687B}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\makeatother
+\hypersetup{pdftitle={Сопротивление материалов. 44 вопроса к зачёту},pdfauthor={Учебный конспект по лекциям А. Л. Медведского},colorlinks,linkcolor=inkblue}
+\newcounter{examfigure}
+\newcommand{\ticket}[3]{%
+  \clearpage\section[#1]{\texorpdfstring{\color{inkblue}#2}{#2}}%
+  {\small\color{accent}\textbf{Лекции, с. #3}\par}\medskip}
+\newcommand{\step}[1]{\par\medskip\textbf{#1.}\enspace}
+\newcommand{\recall}[1]{%
+  \par\medskip\noindent{\color{accent}\rule{\linewidth}{.35pt}}\par
+  \textbf{Что вывести на зачёте.} #1\par}
+\newcommand{\examcaption}[1]{%
+  \refstepcounter{examfigure}\par\smallskip
+  {\small\textbf{Рис.~\theexamfigure.} #1\par}}
+\newcommand{\examfigure}[2]{%
+  \begin{center}\begin{minipage}{\linewidth}\centering #1\examcaption{#2}\end{minipage}\end{center}}
+\renewcommand{\vectorfigure}[2]{\examfigure{\input{processing/tex/figures/#1}}{#2}}
+\newcommand{\jump}[1]{\left[#1\right]}
+\newcommand{\Rp}{[\sigma]_{\mathrm{р}}}
+\newcommand{\Rc}{[\sigma]_{\mathrm{с}}}
+\newcommand{\qt}{q_{\mathrm s}}
+\newcommand{\vect}[1]{\vec{#1}}
+\newcommand{\refq}[1]{вопрос~\ref{q:#1}}
+\begin{document}
+\begin{center}
+{\large МФТИ · Сопротивление материалов\par}
+\vspace{16mm}
+{\Huge\bfseries\color{inkblue} 44 вопроса к зачёту\par}
+\vspace{4mm}
+{\Large Определения, выводы и расчётные схемы\par}
+\vspace{7mm}
+{\large По лекциям А.\,Л.~Медведского\par}
+{\large 1-й семестр 2026–2027 учебного года\par}
+\end{center}
+\vspace{9mm}
+
+\textbf{Основа конспекта.} Формулировки и порядок взяты с двух страниц списка вопросов к дифференцированному зачёту. Номера в строке <<Лекции>> относятся к счётчику страниц оригинального рукописного PDF. Поясняющие выводы и учебные примеры, добавленные к рукописи, обозначены по месту. Схемы и эпюры выполнены в TikZ.
+
+\textbf{Соглашения.} $x$ — ось стержня вправо, $y$ — вверх на схемах плоского изгиба, $(x,y,z)$ — правая тройка. $F$ обозначает площадь. $N>0$ растягивает. В билетах по изгибу положительное $Q_y$ направлено вниз на правой грани левой части, $M_z>0$ там направлен против часовой стрелки. При таком знаке $Q_y'=q_y$ для внешней нагрузки $q_y>0$ вверх. Моменты $M_y,M_z,M_k$ задаются через правило правой руки на грани с нормалью $+x$. Для кручения отдельно указано, как перейти к знаку погонного момента в лекции.
+
+\textbf{Единицы.} Усилия $N,Q$ измеряются в Н, моменты в Н$\cdot$м, напряжения и модули упругости в Па, осевые и полярные моменты площади в м$^4$, моменты сопротивления в м$^3$. Согласованная система Н–мм удобна в расчётах, поскольку $1~\text{Н}/\text{мм}^2=1~\text{МПа}$. Инженерные деформации безразмерны, углы закручивания в формулах подставляются в радианах.
+
+\clearpage
+\tableofcontents
+\input{processing/tex/official_exam/foundations}
+\input{processing/tex/official_exam/axial}
+\input{processing/tex/official_exam/geometry}
+\input{processing/tex/official_exam/bending}
+\input{processing/tex/official_exam/shear_torsion}
+\input{processing/tex/official_exam/combined}
+\end{document}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small]
+\draw[->] (0,0)--(1.8,0) node[right] {$y$};\draw[->] (0,0)--(0,1.62) node[above] {$z$};
+\draw[->] (0,0)--(-1.35,-.73) node[below] {$x$};
+\fill (0,0) circle (1.3pt) node[below right] {$O$};
+\foreach \x/\y/\n in {1/0/B,0/1/C,-.9/-.49/A} \fill (\x,\y) circle (1.4pt) node[above left] {$\n$};
+\draw[->,thick] (2.22,.47)--(3.63,.47) node[midway,above]{деформация};
+\begin{scope}[xshift=5.3cm]
+\draw[thick] (0,0)--(1.33,.37) (0,0)--(-.42,1.15) (0,0)--(-.70,-.73);
+\fill (0,0) circle (1.3pt) node[below right] {$O'$};
+\foreach \x/\y/\n in {1.33/.37/B',-.42/1.15/C',-.70/-.73/A'} \fill (\x,\y) circle (1.4pt) node[above left] {$\n$};
+\end{scope}
+\end{tikzpicture}

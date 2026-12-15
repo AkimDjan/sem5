@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small]
+\draw[thick] (-3.13,.53) .. controls (-2,.61) and (-1,.69) .. (0,.7)
+ (-3.13,-.53) .. controls (-2,-.61) and (-1,-.69) .. (0,-.7);
+\draw[dashed] (-3.13,0)--(0,0);
+\draw[thick,fill=gray!15] (0,0) ellipse (.33 and .70);
+\fill (0,0) circle (1.4pt) node[below left] {$C$};
+\draw[->] (0,0)--(2.33,0) node[right] {$x$};
+\draw[->] (0,0)--(0,1.23) node[above] {$y$};
+\draw[->] (0,0)--(-.94,-.69) node[left] {$z$};
+\draw[->,very thick] (0,0)--(1.42,.48) node[right] {$\vec R$};
+\draw[->,very thick] (0,0)--(.67,1.11) node[right] {$\vec M_C$};
+\end{tikzpicture}

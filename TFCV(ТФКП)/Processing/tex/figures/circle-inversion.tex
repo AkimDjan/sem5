@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+ \draw[accent] (0,0) circle (1.24);
+ \draw (1.58,0) circle ({sqrt(1.58^2-1.24^2)});
+ \draw[axis] (-.14,0)--(2.87,0);
+ \foreach \x/\lab in {0/O,.601/{M^*},2.559/M}{\fill (\x,0) circle (1.2pt) node[below] {$\lab$};}
+ \coordinate (T) at ({1.24^2/1.58},{sqrt(1.24^2-(1.24^2/1.58)^2)});
+ \draw[guide] (0,0)--(T)--(1.58,0);
+ \fill (T) circle (1.2pt) node[above] {$T$};
+\end{tikzpicture}

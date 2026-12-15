@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=2.2cm,y=1.25cm,font=\small]
+\draw[very thick] (0,-1)--(0,0)--(2,0)--(2,-1) (1,0)--(1,-1);
+\draw[gray,dashed] (-.43,-.3)--(2.45,-.3) node[right] {$z_C$};
+\draw[->,blue!65!black] (.63,.14)--(.16,.14);
+\draw[->,blue!65!black] (.72,.14)--(.94,.14);
+\draw[->,blue!65!black] (1.29,.14)--(1.05,.14);
+\draw[->,blue!65!black] (1.38,.14)--(1.84,.14);
+\foreach \x in {0,1,2}{
+  \draw[->,blue!65!black] (\x+.09,-.15)--(\x+.09,-.8);
+  \draw[blue!65!black,domain=0:1,samples=30,variable=\t]
+     plot ({\x+.98*(-.7*\t+\t*\t/2)},{-1+\t});
+}
+\foreach \x in {.666667,1.333333} \fill[blue!65!black] (\x,0) circle (1.5pt);
+\draw[<->] (0,-1.21)--(1,-1.21) node[midway,below] {$a$};
+\draw[<->] (1,-1.21)--(2,-1.21) node[midway,below] {$a$};
+\end{tikzpicture}

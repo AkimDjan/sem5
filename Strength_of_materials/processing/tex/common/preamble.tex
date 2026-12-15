@@ -1,0 +1,24 @@
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setmainfont[Ligatures=TeX]{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\input{processing/tex/common/diagrams}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newcommand{\sourcepage}[1]{\par\smallskip\noindent\textit{Страницы оригинала: #1.}\par}
+\newcommand{\editorial}[1]{\par\smallskip\noindent\textbf{Пояснение к рукописи.} #1\par}
+\newcommand{\concept}[2]{\par\smallskip\noindent\textbf{#1.} #2\par}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\makecover}[2]{%
+  \begin{center}
+  {\small МФТИ · Сопротивление материалов\par}\vspace{13mm}
+  {\LARGE\bfseries #1\par}\vspace{4mm}
+  {\large #2\par}\vspace{10mm}
+  \end{center}
+  \tableofcontents\clearpage}

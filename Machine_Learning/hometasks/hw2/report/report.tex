@@ -1,0 +1,174 @@
+
+\documentclass[11pt,a4paper,twocolumn]{article}
+
+% ---- Кодировка и шрифты для русского ----
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\IfFontExistsTF{CMU Serif}{\setmainfont{CMU Serif}}{\setmainfont{Times New Roman}}
+\IfFontExistsTF{CMU Sans Serif}{\setsansfont{CMU Sans Serif}}{\setsansfont{Arial}}
+\IfFontExistsTF{CMU Typewriter Text}{\setmonofont{CMU Typewriter Text}}{\setmonofont{Courier New}}
+
+% ---- Остальные пакеты ----
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{parskip}
+
+% ---- Настройки двухколоночной вёрстки ----
+\setlength{\columnsep}{0.7cm}     % расстояние между колонками
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+    citecolor=blue!60!black,
+}
+
+% ---- Заголовок ----
+\title{
+    \vspace{-2cm}
+    \textbf{ДЗ №2: Триаж} \\
+    \large Отчёт: битва моделей
+}
+\author{
+    Аким Тарасов, группа: Б12-414\\
+    \texttt{kaggle-username: akimtarasov}
+}
+\date{\today}
+
+\setlength{\tabcolsep}{2pt}\emergencystretch=2em\IfFontExistsTF{CMU Serif}{\newfontfamily\cyrillicfont{CMU Serif}[Script=Cyrillic]}{\newfontfamily\cyrillicfont{Times New Roman}[Script=Cyrillic]}
+\IfFontExistsTF{CMU Sans Serif}{\newfontfamily\cyrillicfontsf{CMU Sans Serif}[Script=Cyrillic]}{\newfontfamily\cyrillicfontsf{Arial}[Script=Cyrillic]}
+\IfFontExistsTF{CMU Typewriter Text}{\newfontfamily\cyrillicfonttt{CMU Typewriter Text}[Script=Cyrillic]}{\newfontfamily\cyrillicfonttt{Courier New}[Script=Cyrillic]}
+\raggedbottom\begin{document}\maketitle \section{Введение} В этой работе я сравнил четыре модели, предсказывающие ESI от 1 до 5. В train 8 000 пациентов, 16 признаков (2 категориальных и 14 числовых), id исключил; test содержит 5,000 строк. Основная метрика - macro F1: у всех классов одинаковые веса. В итоге я выбрал \textbf{LightGBM}: CV 0.7958, holdout \textbf{0.7876}. После отправки submission.csv я получил \textbf{0.80358} на public leaderboard Kaggle.\par
+\section{Данные и валидация}\subsection{Краткий EDA}
+\begin{table*}[t]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.1700\linewidth}>{\raggedright\arraybackslash}p{0.1400\linewidth}>{\raggedright\arraybackslash}p{0.1400\linewidth}>{\raggedright\arraybackslash}p{0.1400\linewidth}>{\raggedright\arraybackslash}p{0.1400\linewidth}>{\raggedright\arraybackslash}p{0.1400\linewidth}@{}}\toprule
+ESI & 1 & 2 & 3 & 4 & 5\\\midrule
+dev, n & 193 & 837 & 2409 & 2093 & 868\\
+dev, \% & 3.02 & 13.08 & 37.64 & 32.70 & 13.56\\
+\bottomrule\end{tabular}\par\end{table*}
+Пропусков нет. В dev медианы SpO2: ESI-1 = 94.7, ESI-5 = 98.2; пульсы: 107 и 78. Корреляции mbp с sbp/dbp = 0.917/0.951. На графике показаны только dev-данные.\par
+\subsection{Гипотезы}\textbf{H1.} Редкость ESI-1 предполагает пользу весов классов. Проверка: LR с/без balanced на одинаковой CV и F1 по классам. \textbf{H2.} Пороги жизненных показателей и жалобы дают нелинейности: деревья/бустинг должны превзойти LR. Проверка: четыре модели и исключение chief\_complaint. \textbf{H3.} mbp избыточен, queue\_ticket малоинформативен. Проверка: две абляции и три рейтинга важности.\par
+\subsection{Схема валидации}
+До анализа данных я отложил 20\% holdout (1 600 строк), stratify=esi, seed=42. Стратификация сохраняет доли классов, поэтому редкий ESI-1 представлен в каждом фолде. Остальные 6 400 строк: StratifiedKFold(5, shuffle=True, seed=42). Все fit энкодера/скейлера находятся внутри Pipeline и выполняются заново на train-части фолда. One-hot применяется к номинальным категориям, StandardScaler - только в LR. Holdout не участвует в Optuna, абляциях или выборе финальной модели. После фиксации выбора выполнена независимая оценка, затем модель переобучена на всех метках для сабмита.\par
+\begin{center}\includegraphics[width=\linewidth]{figures/eda.png}\par{\scriptsize Распределения и корреляции на dev.}\end{center}
+\section{Сравнение моделей и Optuna}
+Для каждой из четырёх моделей я провёл ровно 50 trials TPE, с сидом 42. Дополнительно 50 trials дерева под micro F1. Пространства и фолды двух запусков дерева совпадают. TPE адаптивен, поэтому сами последовательности параметров могут отличаться.\par
+\begin{table*}[t]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2000\linewidth}>{\raggedright\arraybackslash}p{0.7700\linewidth}@{}}\toprule
+Модель & Пространство поиска и смысл\\\midrule
+LR & C 0.001-100 (log); weights None/balanced. Пять порядков регуляризации.\\
+DT & depth 2-25; leaf 1-64 (log); split 2-20; gini/entropy; weights. От пней до сложных деревьев.\\
+RF & trees 100/200/300; depth 5-25; leaf 1-24 (log); features sqrt/0.5/1; weights. Сложность против разнообразия.\\
+LGBM & iterations 100-600 (шаг 100); lr .02-.15 (log); leaves 7-47; child 10-80 (log); lambda .01-20 (log); columns .7-1; weights.\\
+\bottomrule\end{tabular}\par\end{table*}
+Log-шкала даёт сопоставимое внимание множителям: переход c 1 на 2 важнее, чем с 63 на 64. Для дерева глубины 2--25 покрывают простые и сложные разбиения, а размер листа 1--64 позволяет проверить сглаживание на небольшом dev. У леса 100--300 деревьев ограничивают время поиска, доля признаков меняет разнообразие деревьев. У бустинга 7--47 листьев задают разную сложность, 100--600 итераций и шаг .02--.15 проверяют разную скорость обучения, а штраф .01--20 --- слабую и сильную регуляризацию. Сложность ограничена размером dev и редкостью ESI-1; веса классов дают альтернативный компромисс ошибок.\par
+\begin{table*}[t]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.1700\linewidth}>{\raggedright\arraybackslash}p{0.1400\linewidth}>{\raggedright\arraybackslash}p{0.1400\linewidth}>{\raggedright\arraybackslash}p{0.1400\linewidth}>{\raggedright\arraybackslash}p{0.1400\linewidth}>{\raggedright\arraybackslash}p{0.1400\linewidth}@{}}\toprule
+Модель & CV ± SD & Holdout & Public & fit, c & 1 строка, мс\\\midrule
+LogReg & 0.6786 ± 0.0131 & 0.6858 & 0.69014 & 0.246 & 3.095\\
+DecisionTree & 0.7189 ± 0.0179 & 0.7338 & 0.75697 & 0.066 & 2.474\\
+RandomForest & 0.7676 ± 0.0079 & 0.7830 & 0.79512 & 1.948 & 38.274\\
+LightGBM & 0.7958 ± 0.0055 & 0.7876 & 0.80358 & 0.619 & 2.621\\
+\bottomrule\end{tabular}\par\end{table*}
+Прирост ниже посчитан как разница между лучшим CV F1 за 50 попыток и лучшим за первые 40.\par LogReg: прирост за попытки 41--50 = 0.00000; лучший trial 11.\par
+DecisionTree: прирост за попытки 41--50 = 0.00000; лучший trial 25.\par
+RandomForest: прирост за попытки 41--50 = 0.00000; лучший trial 33.\par
+LightGBM: прирост за попытки 41--50 = 0.00191; лучший trial 50.\par
+Для LR, дерева и леса 50 попыток хватило для выхода на плато в выбранных диапазонах. У LightGBM лучший результат получился на последней попытке, поэтому для него я бы не считал поиск завершённым, если бы бюджет позволял продолжить.\par LR ограничена линейными границами в исходных признаках; одиночное дерево учитывает пороги и взаимодействия, но нестабильно на малых листьях. Лес уменьшает разброс дерева усреднением; бустинг дополнительно уменьшает смещение последовательной коррекцией log-loss. Сильная роль категориальной жалобы и разных сочетаний показателей согласуется с преимуществом ансамблей.\par
+У DT depth=25 на верхней границе поиска; у LR C≈87 близко к границе 100. Пространства ещё можно расширять. Плато означает, что бюджет перестал приносить выигрыш в данном пространстве, но не доказывает нахождение глобального оптимума. Best CV выбран из 50 вариантов и может быть оптимистичен; независимый holdout оценивает этот эффект.\par
+\begin{center}\includegraphics[width=\linewidth]{figures/optuna.png}\par{\scriptsize Сходимость поиска Optuna.}\end{center}
+\subsection{Лучшие параметры}
+Для LR получил C=87.3556 и \texttt{class\_weight=None}.
+У дерева лучшими оказались глубина 25, минимум 5 объектов в листе, минимум 20 для разбиения, критерий Gini и обычные веса классов.\par
+Для леса Optuna выбрала 300 деревьев, глубину 25, минимум 1 объект в листе и половину признаков при поиске разбиения (\texttt{max\_features=0.5}). Веса классов обычные.\par
+Для LightGBM получил 200 итераций, \texttt{learning\_rate} около 0.0323066, 31 лист, \texttt{min\_child\_samples=12}, \texttt{reg\_lambda} около 0.116971, \texttt{colsample\_bytree} около 0.731243 и сбалансированные веса классов. Здесь параметры округлены, точные значения сохраняются ноутбуком.\par
+\section{Bias-variance}
+Лучшая глубина на этой диагностической кривой - 25: train 0.9572, validation 0.6820. При depth=1: 0.2010/0.2007; при depth=25: 0.9572/0.6820. Все параметры, кроме max\_depth, по умолчанию; показаны средние по пяти фолдам.\par
+Малая глубина не выражает нужные взаимодействия (высокое смещение). Большая создаёт почти чистые листья и запоминает частные особенности (высокий разброс). Больше данных обычно сближает train/validation и позволяет более глубокое дерево, снижая variance; оно не устраняет шум и ограниченность семейства. Явного устойчивого падения validation при больших глубинах нет: максимум достигается на границе 25. Зона near-optimal начинается с первой глубины в пределах одного SD от максимума; красная зона показывает риск по растущему train-validation разрыву, а не доказанное ухудшение. Точное разложение bias²+variance+noise относится к MSE, не к F1.\par
+\begin{center}\includegraphics[width=\linewidth]{figures/depth.png}\par{\scriptsize Кривые глубины; красная область означает риск переобучения.}\end{center}
+\section{Ансамбли} Для леса я получил следующий результат: начиная с 100 деревьев, ни одно из оставшихся проверенных значений не даёт прирост CV ≥ 0.005. Усреднение подавляет variance, но общие ошибки и bias сохраняются. Для бустинга число итераций меняет функцию: после достаточного обучения возможна подгонка шума. Сравнение выполнено на dev CV; время fit - на всём dev, задержка - медиана 100 однострочных predict с preprocessing. В multiclass LightGBM одна итерация содержит деревья для всех пяти классов. Learning rate при этом фиксирован на лучшем значении из Optuna. С одним деревом лес даёт 0.6046, с одной итерацией бустинг --- 0.5825. Затем обе модели быстро растут. У бустинга максимум из проверенных значений достигается на 200 итерациях (0.7958), а при 400 качество снижается до 0.7907. Поэтому добавление итераций здесь уже ухудшило результат.\par
+
+\begin{center}\includegraphics[width=\linewidth]{figures/ensembles.png}\par{\scriptsize Качество, обучение и задержка в зависимости от размера ансамбля.}\end{center}
+\section{Macro vs micro F1}
+F1(k) = 2TP(k)/(2TP(k)+FP(k)+FN(k)); macro F1 - среднее пяти F1(k). Micro сначала суммирует TP, FP, FN. Для одного истинного и одного предсказанного класса сумма FP = сумма FN = число ошибок, поэтому micro F1 = accuracy. Macro не позволяет частым классам полностью скрыть редкие.\par
+\begin{table*}[t]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.1700\linewidth}>{\raggedright\arraybackslash}p{0.1000\linewidth}>{\raggedright\arraybackslash}p{0.1000\linewidth}>{\raggedright\arraybackslash}p{0.1000\linewidth}>{\raggedright\arraybackslash}p{0.1000\linewidth}>{\raggedright\arraybackslash}p{0.1000\linewidth}>{\raggedright\arraybackslash}p{0.1000\linewidth}>{\raggedright\arraybackslash}p{0.1000\linewidth}@{}}\toprule
+Модель & macro & micro & ESI-1 & ESI-2 & ESI-3 & ESI-4 & ESI-5\\\midrule
+Constant & 0.1094 & 0.3762 & 0.0000 & 0.0000 & 0.5468 & 0.0000 & 0.0000\\
+LogReg & 0.6858 & 0.7094 & 0.8261 & 0.3986 & 0.7754 & 0.6934 & 0.7352\\
+DecisionTree & 0.7338 & 0.7644 & 0.8222 & 0.4629 & 0.8264 & 0.7744 & 0.7832\\
+RandomForest & 0.7830 & 0.8094 & 0.8817 & 0.5347 & 0.8638 & 0.8080 & 0.8270\\
+LightGBM & 0.7876 & 0.7987 & 0.9053 & 0.5698 & 0.8497 & 0.7988 & 0.8147\\
+DecisionTree\_micro & 0.7253 & 0.7581 & 0.8090 & 0.4537 & 0.8229 & 0.7674 & 0.7736\\
+\bottomrule\end{tabular}\par\end{table*}
+Разное ранжирование: RandomForest и LightGBM. Macro: 0.7830 vs 0.7876; micro: 0.8094 vs 0.7987. Для ESI-1 F1 = 0.8817 vs 0.9053, ESI-5 = 0.8270 vs 0.8147. Macro одинаково взвешивает классы. Бустинг лучше на ESI-1 и ESI-2 (0.5698 против 0.5347 у леса), а лес лучше на ESI-3, ESI-4 и ESI-5. Поэтому метрики выбирают разных лидеров.\par
+\medskip{\large\bfseries Два независимых поиска дерева}\par
+\textbf{DecisionTree:} \{"max\_depth": 25, "min\_samples\_leaf": 5, "min\_samples\_split": 20, "criterion": "gini", "class\_weight": null\}. Holdout macro=0.7338, micro=0.7644.\par
+\textbf{DecisionTree\_micro:} \{"max\_depth": 25, "min\_samples\_leaf": 6, "min\_samples\_split": 20, "criterion": "gini", "class\_weight": null\}. Holdout macro=0.7253, micro=0.7581.\par
+Найденные настройки деревьев отличаются только минимальным размером листа: 5 при подборе по macro и 6 при подборе по micro. Наибольшее абсолютное отличие F1 между настройками - ESI-1: Δ(macro-настройка минус micro-настройка)=+0.0132. Micro поощряет больше правильных ответов всего, macro - баланс пяти качеств. Смена цели не гарантирует улучшение именно соответствующей holdout-метрики: поиск и обобщение случайны.\par
+\begin{table*}[t]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.3193\linewidth}>{\raggedright\arraybackslash}p{0.3193\linewidth}>{\raggedright\arraybackslash}p{0.3193\linewidth}@{}}\toprule
+Модель & MAE (меньше лучше) & QWK (больше лучше)\\\midrule
+LogReg & 0.3450 & 0.7359\\
+DecisionTree & 0.3038 & 0.7412\\
+RandomForest & 0.2406 & 0.8013\\
+LightGBM & 0.2575 & 0.7934\\
+\bottomrule\end{tabular}\par\end{table*}
+По MAE и QWK лидирует лес: 0.2406 и 0.8013 против 0.2575 и 0.7934 у LightGBM. Значит, при выборе по расстоянию между уровнями ESI я предпочёл бы лес, если позволяет время прогноза. В этой работе основная метрика --- macro F1, по ней выше LightGBM.\par ESI упорядочен: MAE учитывает расстояние по уровням, QWK - квадратичный штраф с поправкой на случайное согласие. Для практического триажа нужна также асимметричная стоимость недооценки срочности, заранее согласованная с экспертами.\par
+\section{SHAP и важность признаков}
+Топ-3 для ESI-1: pain\_score, gcs, heart\_rate; для ESI-5: chief\_complaint, prior\_visits\_12m, age. Важности различаются по классу. Расчёт - встроенный path-dependent TreeSHAP LightGBM. Максимальная ошибка аддитивности base+sum(SHAP)=raw score: 3.69e-13. One-hot вклады агрегированы со знаком в исходный признак до взятия модуля.\par
+На графике при пульсе примерно 50--75 вклад чаще отрицательный, а после 105--110 он заметно растёт. Среди точек с высоким пульсом самые большие положительные вклады часто окрашены в цвета низкого sbp. При этом разброс большой, поэтому жёсткого порога по одному пульсу из графика я бы не выводил.\par Ось Y - вклад heart\_rate в raw score ESI-1, цвет - sbp. Положительный вклад сдвигает score ESI-1 вверх; цвет помогает увидеть зависимость вклада пульса от давления. График описывает конкретную модель и её взаимодействия, а не причинное влияние изменения пульса. Вклады в score нельзя напрямую интерпретировать как процентные пункты вероятности.\par
+\begin{table*}[t]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2360\linewidth}>{\raggedright\arraybackslash}p{0.2360\linewidth}>{\raggedright\arraybackslash}p{0.2360\linewidth}>{\raggedright\arraybackslash}p{0.2360\linewidth}@{}}\toprule
+Признак & MDI RF, ранг & Perm RF, ранг & SHAP GB, ранг\\\midrule
+chief\_complaint & 1 & 1 & 1\\
+queue\_ticket & 8 & 14 & 14\\
+sbp & 9 & 9 & 9\\
+dbp & 15 & 15 & 13\\
+mbp & 11 & 11 & 15\\
+heart\_rate & 7 & 10 & 6\\
+spo2 & 5 & 5 & 7\\
+\bottomrule\end{tabular}\par\end{table*}
+У queue\_ticket 8-е место по MDI и 14-е по permutation и SHAP. При удалении признака CV меняется всего на −0.0024. Поэтому высокая позиция в MDI сама по себе ещё не убеждает меня в его полезности.\par MDI использует снижение impurity на train и благоприятствует признакам с множеством порогов. Permutation на holdout измеряет падение macro F1 после перемешивания; коррелирующие давления частично заменяют друг друга. SHAP распределяет вклад между зависимыми признаками. Вдобавок SHAP здесь относится к GB, а MDI/permutation - к RF: расхождения включают и различие моделей.\par
+\begin{center}\includegraphics[width=\linewidth]{figures/shap_classes.png}\par{\scriptsize Важности TreeSHAP для крайних классов.}\end{center}
+\begin{center}\includegraphics[width=\linewidth]{figures/shap_dependence.png}\par{\scriptsize Вклад пульса в score ESI-1, цветом показано давление.}\end{center}
+\section{Финальная модель и выводы}
+Порядок по CV: LightGBM -> RandomForest -> DecisionTree -> LogReg. По holdout: LightGBM -> RandomForest -> DecisionTree -> LogReg. На CV и holdout модели расположились в одном порядке.\par
+\begin{table*}[t]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2360\linewidth}>{\raggedright\arraybackslash}p{0.2360\linewidth}>{\raggedright\arraybackslash}p{0.2360\linewidth}>{\raggedright\arraybackslash}p{0.2360\linewidth}@{}}\toprule
+Модель & CV - holdout & Задержка, мс & ≤ 10 мс\\\midrule
+LightGBM & +0.0082 & 2.621 & да\\
+RandomForest & -0.0154 & 38.274 & нет\\
+DecisionTree & -0.0149 & 2.474 & да\\
+LogReg & -0.0071 & 3.095 & да\\
+\bottomrule\end{tabular}\par\end{table*}
+Финальная модель - \textbf{LightGBM}, выбрана по CV до открытия holdout. Полученный holdout macro F1 = \textbf{0.7876}. Ориентир 0.8 приблизительно достигнут на holdout. Это оценка локального обобщения, не public score. При ограничении 10 мс пригодны только модели со значением «да» в таблице; замер включает pipeline и зависит от машины. В таблицах сохранены времена исходного прогона. При повторной проверке LightGBM занял около 4.75 мс, что также укладывается в лимит.\par
+\medskip{\large\bfseries Диагностические эксперименты}\par
+\begin{center}\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.3193\linewidth}>{\raggedright\arraybackslash}p{0.3193\linewidth}>{\raggedright\arraybackslash}p{0.3193\linewidth}@{}}\toprule
+Эксперимент & CV macro F1 & SD по фолдам\\\midrule
+Исходная модель & 0.7958 & 0.0055\\
+без queue\_ticket & 0.7934 & 0.0064\\
+без mbp & 0.7911 & 0.0087\\
+без жалобы & 0.5471 & 0.0074\\
+LR, обычные веса & 0.6786 & 0.0131\\
+LR, balanced & 0.6659 & 0.0162\\
+\bottomrule\end{tabular}\par\end{center}
+\textbf{H1:} balanced у LR меняет CV на -0.0127. Гипотеза о пользе весов для LR не подтверждается. Это не универсальная гарантия: class\_weight меняет функцию потерь, а не оптимизирует macro F1 напрямую.\par
+\textbf{H2:} CV LR = 0.6786, GB = 0.7958; исключение жалобы даёт Δ=-0.2487. Результаты проверяют преимущество порогов и взаимодействий, но не доказывают единственную причину разницы.\par
+\textbf{H3:} удаление queue\_ticket: Δ=-0.0024; удаление mbp: Δ=-0.0047. Небольшая разница относительно SD не доказывает независимость или бесполезность; корреляция объясняет взаимозаменяемость давлений.\par
+\textbf{Что не сработало:} я думал, что class\_weight=balanced улучшит LR на редких классах и поднимет macro F1. Фактически CV снизилась с 0.6786 до 0.6659 (Δ=-0.0127). Скорее всего изменение весов log-loss меняет компромисс ошибок и не эквивалентно прямой оптимизации macro F1. Поэтому balanced не выбран для LR. Этот вывод сделан по dev CV.\par
+\begin{center}\includegraphics[width=\linewidth]{figures/confusion.png}\par{\scriptsize Матрица ошибок LightGBM на holdout.}\end{center}
+\section{Использование LLM}
+Использовал ChatGPT, чтобы разобраться, почему в этой задаче macro F1 и micro F1 по-разному ранжируют модели, как LightGBM строит деревья и как читать графики SHAP. Также обсуждал схему валидации с отдельной отложенной выборкой и то, как интерпретировать результаты поиска Optuna. Также консультировался по вопросам кода и методов библиотек. 
+\end{document}

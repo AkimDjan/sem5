@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+ \draw[axis] (-.2,0)--(6,0);
+ \foreach \pos/\lab in {.6/{q},1.8/{q+\varepsilon},3.3/{1},4.7/{q_2}}
+   \draw (\pos,.07)--(\pos,-.07) node[below] {$\lab$};
+ \draw[accent,thick] (0,.24)--(1.8,.24);
+ \draw[accent,thick] (4.7,.24)--(5.9,.24);
+ \node[above] at (1.05,.24) {$q<1$};
+ \node[above] at (5.2,.24) {$q>1$};
+\end{tikzpicture}

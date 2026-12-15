@@ -1,0 +1,37 @@
+\usepackage[letterpaper,left=72bp,textwidth=170mm,top=120bp,textheight=555bp,footskip=27bp]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage[framemethod=tikz]{mdframed}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\DeclareMathOperator{\Arg}{Arg}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Определение}[section]
+\newtheorem{theorem}{Теорема}[section]
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem*{example}{Пример}
+\newtheorem*{counterexample}{Контрпример}
+\newtheorem*{remark}{Замечание}
+\newtheorem*{corollary}{Следствие}
+\renewcommand{\proofname}{Доказательство}
+\mdfdefinestyle{statement}{leftline=false,linewidth=.4pt,innerleftmargin=10pt,
+  innerrightmargin=10pt,innertopmargin=4pt,innerbottommargin=4pt,
+  skipabove=5pt,skipbelow=5pt,nobreak=true}
+\surroundwithmdframed[style=statement]{definition}
+\surroundwithmdframed[style=statement]{theorem}
+\surroundwithmdframed[style=statement]{lemma}
+
+\tikzset{axis/.style={-{Stealth[length=4pt]},thin}, math vector/.style={-{Stealth[length=5pt]},thick},
+  guide/.style={thin,densely dashed}, accent/.style={blue!55!black},
+  oriented/.style={postaction={decorate}, decoration={markings,mark=at position .62 with {\arrow{Stealth}}}}}
+

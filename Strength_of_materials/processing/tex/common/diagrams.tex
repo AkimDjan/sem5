@@ -1,0 +1,28 @@
+\newcommand{\vectorfigure}[2]{%
+  \begin{center}\begin{minipage}{\linewidth}\centering
+    \input{processing/tex/figures/#1}\par\smallskip{\small #2\par}
+  \end{minipage}\end{center}}
+\newcommand{\fixedend}[3]{%
+  \draw[thick] (#1,-#2)--(#1,#2);
+  \foreach \t in {-.8,-.4,0,.4,.8}
+    \draw (#1,{\t*(#2)})--++({.18*(#3)},-.15);}
+\newcommand{\pinbelow}[2]{%
+  \draw[fill=white] (#1,#2) circle (.06);
+  \draw (#1,{#2-.06})--++(-.19,-.24)--++(.38,0)--cycle;
+  \draw (#1,{#2-.30}) ++(-.25,0)--++(.5,0);}
+\newcommand{\pinabove}[2]{%
+  \begin{scope}[yscale=-1]\pinbelow{#1}{-#2}\end{scope}}
+\newcommand{\nodalforce}[5]{%
+ \draw[->,thick] (#1,#2)--++(#3,#4) node[pos=.68,above,inner sep=2pt] {$#5$};}
+\newcommand{\plotaxis}[3]{%
+  \draw[->] (0,0)--(#1,0) node[right] {$x$};
+  \draw[->] (0,-.75)--(0,.91) node[above] {$#2$};
+  \foreach \x in {#3} \draw[gray!45] (\x,-.7)--(\x,.77);}
+\newcommand{\valuesepure}[4]{%
+  \begin{scope}[yshift=#1]
+  \plotaxis{4.45}{#2}{1,2,3,4}
+  \foreach \ordinate [count=\i] in {#3} {
+    \draw[thick] ({\i-1},0)--({\i-1},{#4*(\ordinate)})
+        --(\i,{#4*(\ordinate)})--(\i,0);
+    \node[font=\scriptsize,above] at ({\i-.5},{#4*(\ordinate)}) {$\ordinate$};
+  }\end{scope}}

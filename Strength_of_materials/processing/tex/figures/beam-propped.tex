@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=4cm,y=.95cm,font=\small]
+\fixedend{0}{.49}{-1}\pinbelow{1}{0}\draw[thick] (0,0)--(1,0);
+\foreach \u in {.1,.22,.34,.46,.58,.70,.82,.94} \draw[->] (\u,.05)--(\u,.55);
+\node[above] at (.48,.56) {$q$};
+\begin{scope}[yshift=-1.62cm]
+\plotaxis{1.2}{Q_y/(q\ell)}{1}
+\draw[thick] (0,-.625)--(1,.375);
+\node[left] at (0,-.625) {$-5/8$};\node[right] at (1,.375) {$3/8$};
+\end{scope}
+\begin{scope}[xshift=6.4cm]
+\plotaxis{1.2}{M_z/(q\ell^2)}{1}
+\draw[thick,domain=0:1,samples=36] plot (\x,{5*(\x^2/2-5*\x/8+1/8)});
+\node[left] at (0,.625) {$1/8$};\node[below] at (.625,-.37) {$-9/128$};
+\end{scope}
+\begin{scope}[xshift=6.4cm,yshift=-1.62cm]
+\plotaxis{1.2}{(EJ_z)y/(q\ell^4)}{1}
+\draw[thick,domain=0:1,samples=36] plot (\x,{90*(\x^4/24-5*\x^3/48+\x^2/16)});
+\end{scope}
+\end{tikzpicture}

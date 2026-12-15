@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=4.8cm,y=1.25cm,font=\small]
+\draw[thick] (0,0)--(1,0);\pinbelow{0}{0}\pinbelow{1}{0}
+\draw (0,0)--(1,.76);
+\foreach \u in {.13,.28,.43,.58,.73,.88,1} \draw[->] (\u,{.76*\u})--(\u,.02);
+\node[right] at (1,.72) {$q$};
+\begin{scope}[yshift=-1.85cm]
+\plotaxis{1.13}{Q_y/(qa)}{1}
+\draw[thick,domain=0:1,samples=32] plot (\x,{2*(1/6-\x^2/2)});
+\node[left] at (0,.34) {$1/6$};\node[right] at (1,-.66) {$-1/3$};
+\end{scope}
+\begin{scope}[yshift=-3.94cm]
+\plotaxis{1.13}{M_z/(qa^2)}{1}
+\draw[thick,domain=0:1,samples=36] plot (\x,{10*(\x-\x^3)/6});
+\draw[dashed] (.577,0)--(.577,.65);
+\node[above] at (.577,.65) {$1/(9\sqrt3)$};
+\end{scope}
+\end{tikzpicture}

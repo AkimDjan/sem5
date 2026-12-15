@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1.15cm,y=.94cm,font=\small]
+\draw[thick] (0,0)--(4,0);\pinbelow{0}{0}\pinbelow{3}{0}
+\foreach \u in {0,1,4}{
+  \draw[->,thick] ({\u+.21},.04) arc[start angle=0,end angle=-286,radius=.19];
+  \node[above] at (\u,.29) {$M$};
+}
+\begin{scope}[yshift=-1.57cm]
+\plotaxis{4.43}{Q_y/(M/a)}{1,3,4}
+\draw[thick] (0,-.56)--(3,-.56)--(3,0)--(4,0);
+\node[below] at (1.46,-.56) {$-1$};
+\end{scope}
+\begin{scope}[xshift=6.1cm]
+\plotaxis{4.43}{M_z/M}{1,3,4}
+\draw[thick] (0,.58)--(1,0)--(1,.58)--(3,-.58)--(4,-.58);
+\node[left] at (0,.58) {$1$};\node[above] at (1,.58) {$1$};
+\node[below] at (3.48,-.58) {$-1$};
+\end{scope}
+\end{tikzpicture}

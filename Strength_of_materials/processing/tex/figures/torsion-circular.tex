@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small]
+\draw[thick,fill=gray!15] (0,0) circle (1.22);
+\draw[thick,fill=white] (0,0) circle (.51);
+\draw[->] (-1.48,0)--(1.68,0) node[right] {$y$};
+\draw[->] (0,-1.45)--(0,1.63) node[above] {$z$};
+\draw[->] (0,0)--(43:.94) node[midway,below right] {$\rho$};
+\draw[->,very thick] (43:.94)--++(133:.69) node[above] {$\tau$};
+\draw[->,very thick] (43:1.22)--++(133:.91) node[above right] {$\tau_{\max}$};
+\begin{scope}[xshift=4.2cm,yshift=-.89cm]
+\draw[->] (0,0)--(3.65,0) node[right] {$\rho$};
+\draw[->] (0,0)--(0,1.66) node[above] {$|\tau|$};
+\draw[dashed] (0,0)--(1,.48);
+\draw[very thick] (1,.48)--(3,1.44);
+\draw[dotted] (1,.48)--(1,0) (3,1.44)--(3,0);
+\node[below] at (1,0) {$d/2$}; \node[below] at (3,0) {$D/2$};
+\end{scope}
+\end{tikzpicture}

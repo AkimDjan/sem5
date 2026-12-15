@@ -1,0 +1,124 @@
+# Личные материалы и локальные копии
+/Topanat/
+/ML
+/Physics_Quants/Лабы/
+/.local/
+AGENTS.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Python, Jupyter и рабочие каталоги
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+archive/
+arhcive/
+tmp/
+*.exe
+*.dll
+*.pyd
+*.log
+*.tmp
+*.bak
+
+# LaTeX
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex*
+*.xdv
+*.fmt
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+*.bbl
+*.blg
+*.lof
+*.lot
+tectonic-cache/
+.texlive*/
+
+# Сборник заданий лежит в корне. Для учебников см. список в README.
+/Computational_Mathematics/materials/sbornik_programm*.pdf
+/Physics_Quants/Задания/sbornik_programm*.pdf
+/Computational_Mathematics/materials/books/
+/Physics_Quants/Книги/
+/Physics_Quants/Задания/sbornik-zadach-*.pdf
+/TFCV(ТФКП)/книги/
+/Theory_of_automatic_control/Учебники/
+
+# Вычматы
+/Computational_Mathematics/support/
+/Computational_Mathematics/materials/support/*
+!/Computational_Mathematics/materials/support/theory/
+/Computational_Mathematics/materials/support/theory/*
+!/Computational_Mathematics/materials/support/theory/*.tex
+/Computational_Mathematics/materials/seminars/README.md
+/Computational_Mathematics/materials/seminars/word docs and presentations/*.docx
+
+# УМФ. Эти лекции полностью совпадают с 11, 13 и 14 во втором семестре.
+/Equations_of_mathematical_physics_I(V_semester)/lections/Лекции/lecture_11.pdf
+/Equations_of_mathematical_physics_I(V_semester)/lections/Лекции/lecture_13.pdf
+/Equations_of_mathematical_physics_I(V_semester)/lections/Лекции/lecture_14.pdf
+
+# ML. Данные соревнований и локальные результаты
+/Machine_Learning/hometasks/**/*.csv
+/Machine_Learning/hometasks/hw*/outputs/
+/Machine_Learning/hometasks/hw*/results/
+/Machine_Learning/hometasks/hw*/readme.md
+/Machine_Learning/**/catboost_info/
+/Machine_Learning/**/wandb/
+/Machine_Learning/**/runs/
+*.pt
+*.pth
+*.ckpt
+
+# Сопромат
+/Strength_of_materials/materials/*/compressed/
+/Strength_of_materials/processing/*
+!/Strength_of_materials/processing/tex/
+
+# ТФКП
+/TFCV(ТФКП)/Processing/*
+!/TFCV(ТФКП)/Processing/tex/
+/TFCV(ТФКП)/ТФКП лекции/примеры оформления/
+/TFCV(ТФКП)/ТФКП лекции/*_compressed.pdf
+/TFCV(ТФКП)/сдачи/*.doc
+/TFCV(ТФКП)/сдачи/(В2 1,2,3)*
+/TFCV(ТФКП)/сдачи/не мое/Ответы СКР по ТФКП 2020_21*
+/TFCV(ТФКП)/сдачи/не мое/СКР по ТФКП 2022*
+/TFCV(ТФКП)/сдачи/не мое/СКР по ТФКП 2023*
+/TFCV(ТФКП)/сдачи/не мое/ТФКП_25_Варианты*
+/TFCV(ТФКП)/сдачи/не мое/TFKP-24*
+
+# ТАУ
+/Theory_of_automatic_control/Лекции/ТАУ_все_лекции.pdf
+/Theory_of_automatic_control/Теормин/сырые фотки теормин/
+/Theory_of_automatic_control/Теормин/*старая версия*.pdf
+/Theory_of_automatic_control/processing/*
+!/Theory_of_automatic_control/processing/TAU.tex
+!/Theory_of_automatic_control/processing/minimum.tex
+!/Theory_of_automatic_control/processing/output/
+/Theory_of_automatic_control/processing/output/pdf/*
+!/Theory_of_automatic_control/processing/output/pdf/ДЗ_ТАУ_Тарасов.tex
+!/Theory_of_automatic_control/processing/output/pdf/figures/

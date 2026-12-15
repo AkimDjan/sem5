@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+ \begin{scope}[scale=.8]
+  \draw (0,0) rectangle (3.2,3.2) node[above right] {$Q_0$};
+  \draw (1.6,0)--(1.6,3.2) (0,1.6)--(3.2,1.6);
+  \draw (2.4,0)--(2.4,1.6) (1.6,.8)--(3.2,.8);
+  \draw (1.5,1.62) ellipse (1.33 and 1.45);
+  \node at (.75,2.44) {$D$};
+  \fill (1.93,1.11) circle (1.3pt) node[above right] {$z_0$};
+ \end{scope}
+ \begin{scope}[xshift=6.3cm,yshift=1.27cm]
+  \draw[accent] (0,0) circle (1.15);
+  \draw (-.35,-.25) rectangle (.42,.52) node[above] {$Q_k$};
+  \fill (0,0) circle (1.3pt) node[below] {$z_0$};
+  \fill (.31,.37) circle (1.3pt) node[right] {$z_{n_k}$};
+  \draw[axis] (0,0)--(140:1.15) node[midway,above right] {$\varepsilon$};
+ \end{scope}
+\end{tikzpicture}

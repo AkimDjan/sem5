@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+ \draw (0,0) ellipse (2.4 and 1.22);
+ \fill[black!10] (.05,-.72) ellipse (.55 and .25);
+ \draw (.05,-.72) ellipse (.55 and .25);
+ \node at (1.87,-.52) {$D$};
+ \coordinate (L) at (-1.55,0);
+ \coordinate (R) at (1.55,0);
+ \draw[accent] (L) .. controls (-.9,.95) and (1,.78) .. (R)
+   node[pos=.49,above] {$\varphi_0$};
+ \draw (L) .. controls (-.65,-.53) and (.8,-.35) .. (R)
+   node[pos=.52,below] {$\varphi_1$};
+ \draw[guide] (L) .. controls (-.65,.15) and (.8,.25) .. (R);
+ \fill (L) circle (1.3pt) node[left] {$z_1$};
+ \fill (R) circle (1.3pt) node[right] {$z_2$};
+\end{tikzpicture}
+

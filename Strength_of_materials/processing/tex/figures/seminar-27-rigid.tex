@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1.55cm,y=1.17cm,font=\small]
+\pinbelow{-1.5}{0}\pinbelow{0}{0}\pinabove{2.5}{2}
+\draw[thick] (-1.5,0)--(0,2) (1.5,2)--(2.5,2);
+\draw[thick,fill=gray!13] (0,0)--(0,2)--(1.5,2)--cycle;
+\foreach \x/\y/\labeln in {0/0/O,0/2/A,1.5/2/B}
+  \fill (\x,\y) circle (.031) node[above right] {$\labeln$};
+\nodalforce{0}{2}{-.84}{0}{P}
+\node[left] at (-.82,1.04) {$1:\ EF$};\node[above] at (2,2) {$2:\ 2EF$};
+\node[below] at (-.78,-.38) {$3a/2$};\node[below] at (.78,-.38) {$3a/2$};
+\node[below] at (2,-.38) {$a$}; \node[left] at (0,1.5) {$\alpha$};
+\draw[thin] (-1.5,-.38)--(2.5,-.38);
+\foreach \x in {-1.5,0,1.5,2.5} \draw (\x,-.32)--(\x,-.44);
+\end{tikzpicture}

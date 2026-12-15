@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1.12cm,y=.92cm,font=\small]
+\draw[thick] (0,0)--(5,0);\pinbelow{0}{0}\pinbelow{3}{0}
+\draw (0,.55)--(2,.55) (3,.55)--(5,.55);
+\foreach \u in {.14,.47,.8,1.14,1.47,1.8,3.14,3.47,3.8,4.14,4.47,4.8}
+ \draw[->] (\u,.55)--(\u,.03);
+\draw[->,thick] (2,0)--(2,.77) node[above] {$2qa$};
+\draw[->,thick] (5.25,.03) arc[start angle=0,end angle=290,radius=.19];
+\node[right] at (5.21,.48) {$2qa^2$};
+\node[above] at (1,.55) {$q$};\node[above] at (4,.55) {$q$};
+\begin{scope}[yshift=-1.77cm]
+\plotaxis{5.45}{Q_y/(qa)}{2,3,5}
+\draw[thick] (0,.24)--(2,-.48)--(2,.24)--(3,.24)--(3,.72)--(5,0);
+\node[left] at (0,.24) {$2/3$};\node[below] at (2,-.48) {$-4/3$};
+\node[above] at (3,.72) {$2$};
+\end{scope}
+\begin{scope}[yshift=-3.64cm]
+\plotaxis{5.45}{M_z/(qa^2)}{2,3,5}
+\draw[thick,domain=0:2,samples=28] plot (\x,{.34*(2*\x/3-\x^2/2)});
+\draw[thick] (2,-.2267)--(3,0);
+\draw[thick,domain=3:5,samples=28] plot (\x,{.34*(2-(5-\x)^2/2)});
+\node[below] at (2,-.23) {$-2/3$};\node[above] at (5,.68) {$2$};
+\end{scope}
+\end{tikzpicture}

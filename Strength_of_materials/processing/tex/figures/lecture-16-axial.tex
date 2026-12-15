@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small]
+\draw[thick] (0,-.40) rectangle (6.5,.4);
+\draw[dashed] (1.64,-.63)--(1.64,.67) (3.31,-.63)--(3.31,.67) (4.71,-.63)--(4.71,.67);
+\draw[->] (0,0)--(7.18,0) node[right] {$X$};
+\foreach \x/\n in {0/1,1.64/2,4.71/n}{
+  \draw[->,thick] (\x,0)--++(.7,0) node[above] {$P_{\n}$};
+  \foreach \d in {.2,.56,1.0,1.37} \draw[->] ({\x+\d},.55)--++(.22,0);
+  \node[above] at ({\x+.81},.55) {$q_{\n}(x)$};
+  \draw[->] (\x,-.55)--++(.59,0) node[right] {$x$};
+  \node at ({\x+1.02},-.22) {$\n$};
+}
+\node at (4,0) {$\cdots$};
+\end{tikzpicture}

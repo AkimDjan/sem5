@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small]
+\draw[thick] (0,-.56) rectangle (5,.56);
+\foreach \x in {1.37,3.63} \draw[dashed] (\x,-.65)--(\x,.65);
+\draw[->,thick] (0,0)--(-.77,0) node[left] {$P$};
+\draw[->,thick] (5,0)--(5.77,0) node[right] {$P$};
+\draw[thick] (1.37,.54)--(2.14,-.54);
+\node[above] at (3.63,.66) {$AA$}; \node[above] at (1.38,.66) {$BB$};
+\begin{scope}[xscale=1.12,yshift=-1.84cm]
+\draw[thick] (0,-.39) rectangle (5,.39);
+\foreach \x in {1.37,3.63} \draw[dashed] (\x,-.47)--(\x,.47);
+\draw[thick] (1.37,.38)--(2.14,-.38);
+\node[below] at (3.63,-.45) {$A'A'$};\node[below] at (1.37,-.45) {$B'B'$};
+\end{scope}
+\end{tikzpicture}

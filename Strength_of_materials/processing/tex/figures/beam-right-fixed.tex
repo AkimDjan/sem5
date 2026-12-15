@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1.14cm,y=.93cm,font=\small]
+\draw[thick] (0,0)--(4,0);\fixedend{4}{.45}{1}
+\draw[->,thick] (0,.58)--(0,0) node[pos=0,above] {$qa$};
+\draw (1,.57)--(4,.57);
+\foreach \u in {1.1,1.46,1.82,2.18,2.54,2.9,3.26,3.62,3.98}
+\draw[->] (\u,.57)--(\u,.03);
+\draw[->,thick] (2.26,.04) arc[start angle=0,end angle=-290,radius=.19];
+\node[above] at (2,.59) {$qa^2$};\node[above] at (3.5,.57) {$q$};
+\begin{scope}[yshift=-1.65cm]
+\plotaxis{4.4}{Q_y/(qa)}{1,2,4}
+\draw[thick] (0,-.17)--(1,-.17)--(4,-.68);
+\node[left] at (0,-.17) {$-1$};\node[right] at (4,-.68) {$-4$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\plotaxis{4.4}{M_z/(qa^2)}{1,2,4}
+\draw[thick] (0,0)--(1,-.09);
+\draw[thick,domain=1:2] plot (\x,{.09*(-\x-(\x-1)^2/2)});
+\draw[thick] (2,-.225)--(2,-.135);
+\draw[thick,domain=2:4] plot (\x,{.09*(1-\x-(\x-1)^2/2)});
+\node[below] at (2,-.23) {$-5/2$};\node[above] at (2,-.13) {$-3/2$};
+\node[right] at (4,-.675) {$-15/2$};
+\end{scope}
+\end{tikzpicture}

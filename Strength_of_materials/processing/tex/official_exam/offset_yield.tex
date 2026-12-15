@@ -1,0 +1,20 @@
+
+\begin{tikzpicture}[x=.98cm,y=.76cm,font=\small]
+\draw[->] (0,0)--(4.6,0) node[right] {$\varepsilon$};
+\draw[->] (0,0)--(0,2.1) node[above] {$\sigma$};
+\draw[thick] (0,0)--(.62,1.07) .. controls (.89,1.54) and (1.6,1.60) .. (2.05,1.71)
+ .. controls (2.69,1.85) and (3.50,1.93) .. (4.05,1.97);
+\draw[dashed,accent,thick] (.66,0)--(1.76,1.90);
+\fill[accent] (1.60,1.627) circle (1.8pt);
+\draw[dotted,accent] (1.60,1.627)--(0,1.627) node[left] {$\sigma_{0{,}2}$};
+\node[below,accent] at (.66,0) {$0{,}2\,\%$};
+\begin{scope}[xshift=7.0cm]
+\draw[->] (0,0)--(4.2,0) node[right] {$|\varepsilon|$};
+\draw[->] (0,0)--(0,2.16) node[above] {$|\sigma|$};
+\draw[very thick,accent] (0,0) .. controls (.31,.91) and (.79,1.83) .. (1.35,1.90);
+\draw[thick] (0,0) .. controls (.21,.60) and (.46,.74) .. (.65,.77);
+\fill[accent] (1.35,1.90) circle (1.55pt) node[right] {Сжатие};
+\fill (.65,.77) circle (1.55pt) node[right] {Растяжение};
+\node at (2.73,.37) {Хрупкий материал};
+\end{scope}
+\end{tikzpicture}

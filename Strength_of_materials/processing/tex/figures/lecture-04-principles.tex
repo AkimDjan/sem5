@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small]
+\foreach \s/\a/\b in {0/1/1,4.1/1/0,8.2/0/1}{
+\begin{scope}[xshift=\s cm]
+\fixedend{0}{.45}{-1}\draw[thick] (0,0)--(2.36,0);
+\fill (2.1,0) circle (1.2pt) node[below] {$A$};
+\draw[dashed] (2.1,0)--(2.6,0) node[right] {$A'$};
+\ifnum\a=1 \nodalforce{2.1}{0}{.6}{0}{P_1}\fi
+\ifnum\b=1 \nodalforce{1.16}{.19}{.58}{0}{P_2}\fi
+\end{scope}}
+\node at (3.5,0) {$=$};\node at (7.5,0) {$+$};
+\node at (5.42,-.61) {$\delta_A=\delta_A^{(1)}+\delta_A^{(2)}$};
+\begin{scope}[xshift=2cm,yshift=-1.68cm]
+\draw[thick] (0,-.22) rectangle (2.7,.22) (4,-.22) rectangle (6.7,.22);
+\draw[->,thick] (1.03,0)--(1.03,-.57) node[below] {$P$};
+\draw[->,thick] (4.82,0)--(4.82,-.50) node[below] {$P/2$};
+\draw[->,thick] (5.22,0)--(5.22,-.50) node[below] {$P/2$};
+\draw[dashed] (2.37,-.41)--(2.37,.41) (6.37,-.41)--(6.37,.41);
+\node[above] at (4,.48) {Сечения вдали от нагрузки};
+\end{scope}
+\end{tikzpicture}

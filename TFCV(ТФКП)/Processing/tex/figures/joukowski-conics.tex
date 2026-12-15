@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\draw[axis] (-2.42,0)--(2.48,0) node[right] {$u$};
+\draw[axis] (0,-1.68)--(0,1.69) node[above] {$v$};
+\draw[accent,oriented] (0,0) ellipse (1.67 and {sqrt(1.67^2-1)});
+\draw[accent] (0,0) ellipse (1.29 and {sqrt(1.29^2-1)});
+\foreach \s in {-1,1}{
+ \draw[guide,domain=-1.42:1.42,samples=55] plot ({\s*.76*sqrt(1+(\x/.65)^2)},\x);
+ \fill (\s,0) circle (1.25pt) node[below=3pt] {$\s$};
+}
+\draw[very thick] (-1,0)--(1,0);
+\end{tikzpicture}

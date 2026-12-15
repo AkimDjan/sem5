@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1.04cm,y=.91cm,font=\small]
+\draw[thick] (0,0)--(6,0);
+\pinbelow{0}{0}\pinbelow{3}{0}\pinbelow{6}{0}
+\draw[thick,fill=white] (4,0) circle (.075);
+\node[above] at (4,0) {$H$};
+\draw (0,.54)--(3,.54);
+\foreach \u in {.17,.5,.83,1.16,1.49,1.82,2.15,2.48,2.81}
+\draw[->] (\u,.54)--(\u,.02);
+\node[above] at (1.52,.54) {$q$};
+\draw[->,thick] (5.22,.04) arc[start angle=0,end angle=-282,radius=.2];
+\node[above] at (5,.32) {$qa^2$};
+\begin{scope}[yshift=-1.81cm]
+\plotaxis{6.43}{Q_y/(qa)}{3,4,5,6}
+\draw[thick] (0,.7)--(3,-.56)--(3,-.21)--(6,-.21);
+\node[left] at (0,.7) {$5/3$};\node[below] at (3,-.56) {$-4/3$};
+\node[below] at (5.65,-.21) {$-1/2$};
+\end{scope}
+\begin{scope}[yshift=-3.69cm]
+\plotaxis{6.43}{M_z/(qa^2)}{3,4,5,6}
+\draw[thick,domain=0:3,samples=32] plot (\x,{.52*(5*\x/3-\x^2/2)});
+\draw[thick] (3,.26)--(5,-.26)--(5,.26)--(6,0);
+\node[above] at (1.66,.73) {$25/18$};\node[below] at (5,-.26) {$-1/2$};
+\end{scope}
+\end{tikzpicture}

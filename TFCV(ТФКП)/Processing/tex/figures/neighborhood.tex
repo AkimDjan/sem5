@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+ \coordinate (Z) at (0,0);
+ \coordinate (Y) at (.67,.16);
+ \coordinate (X) at (.91,.34);
+ \draw (Z) circle (1.22);
+ \draw[accent] (Y) circle (.38);
+ \fill (Z) circle (1.2pt) node[below] {$z$};
+ \fill (Y) circle (1.2pt) node[below] {$y$};
+ \fill (X) circle (1.2pt) node[above right] {$x$};
+ \draw[axis] (Z)--(137:1.22) node[midway,above right] {$\varepsilon$};
+ \draw[axis] (Y)--++(67:.38) node[midway,left] {$\delta$};
+\end{tikzpicture}

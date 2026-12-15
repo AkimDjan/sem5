@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+ \foreach \x in {0,4.55}{
+   \draw (\x,0) circle (1);
+   \filldraw[fill=black!10] (\x,0) circle (.34);
+ }
+ \draw[accent,thick] (.34,0)--(1,0);
+ \draw[accent,thick] (4.55,.34).. controls (4.55,.55) and (4.90,.54) .. (5.15,.8);
+ \node[below] at (0,-1) {Радиальный разрез};
+ \node[below] at (4.55,-1) {Криволинейный разрез};
+\end{tikzpicture}

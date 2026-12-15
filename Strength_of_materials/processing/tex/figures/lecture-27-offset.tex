@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small]
+\draw[->] (0,0)--(4.63,0) node[right] {$\varepsilon_x$};
+\draw[->] (0,0)--(0,2.22) node[above] {$\sigma_x$};
+\draw[thick] (0,0)--(.66,1.20) .. controls (1.08,1.85) and (2.30,1.90) .. (4.2,2.02);
+\draw[dashed] (.62,0)--(1.61,1.8);
+\fill (1.60,1.8) circle (1.55pt);
+\draw[dotted] (1.60,1.8)--(0,1.8) node[left] {$\sigma_{0{,}2}$};
+\node[below] at (.62,0) {$0{,}2\%$};
+\node[below] at (2.3,-.46) {Условный предел текучести};
+\begin{scope}[xshift=6.15cm]
+\draw[->] (0,0)--(4.23,0) node[right] {$\varepsilon_x$};
+\draw[->] (0,0)--(0,2.22) node[above] {$\sigma_x$};
+\draw[thick] (0,0)--(.54,1.1) .. controls (.79,1.55) and (1.25,1.81) .. (3.95,1.97);
+\draw[dashed] (.29,0)--(1.18,1.77);
+\fill (1.15,1.71) circle (1.55pt);
+\draw[dotted] (1.15,1.71)--(0,1.71);
+\node[below] at (2.14,-.46) {Второе условное построение на с.~27};
+\end{scope}
+\end{tikzpicture}

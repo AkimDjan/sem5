@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+ \draw[accent] (-62:1) arc[start angle=-62,end angle=62,radius=1];
+ \draw[guide] (62:1) arc[start angle=62,end angle=298,radius=1];
+ \draw[thin] (0,0)--(1.72,0);
+ \fill (0,0) circle (1pt) node[below] {$a$};
+ \fill (.62,0) circle (1.1pt) node[above] {$z$};
+ \fill ({1/.62},0) circle (1.1pt) node[above] {$J_C(z)$};
+ \node[below right] at (-55:1) {$C$};
+ \draw[math vector] (2.13,.38)--(3.3,.38) node[midway,above] {$f$};
+ \begin{scope}[xshift=5.05cm,yshift=-.2cm]
+   \draw[accent] (26:1.22) arc[start angle=26,end angle=154,radius=1.22];
+   \draw[guide] (154:1.22) arc[start angle=154,end angle=386,radius=1.22];
+   \draw[thin] (0,0)--(0,1.92);
+   \fill (0,0) circle (1pt) node[below] {$b$};
+   \fill (0,.82) circle (1.1pt) node[left] {$f(z)$};
+   \fill (0,{1.22*1.22/.82}) circle (1.1pt) node[right] {$J_{C'}(f(z))$};
+   \node[above right] at (35:1.22) {$C'$};
+ \end{scope}
+\end{tikzpicture}

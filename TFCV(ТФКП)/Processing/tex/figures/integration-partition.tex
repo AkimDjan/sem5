@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (5.75,.29);
+ \draw[oriented,accent] (A) .. controls (1.7,1.25) and (4,1.22) .. (B)
+  node[pos=.46,above] {$\gamma$};
+ \fill (A) circle (1.3pt) node[left] {$A$};
+ \fill (B) circle (1.3pt) node[right] {$B$};
+ \draw[axis] (-.25,-.75)--(6.23,-.75) node[right] {$s$};
+ \foreach \p/\l in {0/{s_0},1.21/{s_1},2.62/{s_{j-1}},3.05/{s_j^*},3.65/{s_j},5.75/{S}} {
+  \draw (\p,-.68)--(\p,-.82) node[below] {$\l$};
+ }
+ \fill[accent] (3.05,-.75) circle (1.2pt);
+\end{tikzpicture}

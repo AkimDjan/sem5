@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small]
+\draw[thick] (0,0) rectangle (2.3,1.57);
+\draw[thick] (0,1.57)--(.86,2.26)--(3.16,2.26)--(2.3,1.57)
+ (3.16,2.26)--(3.16,.69)--(2.3,0);
+\draw[->] (0,0)--(-.62,-.5) node[below] {$x$};
+\draw[->] (3.15,.68)--(3.74,.68) node[right] {$y$};
+\draw[->] (.86,2.27)--(.86,2.79) node[above] {$z$};
+\foreach \x/\y/\dx/\dy/\l in {1.16/.79/-.91/-.60/\sigma_x,1.16/.79/.77/0/\tau_{xy},1.16/.79/0/.62/\tau_{xz},2.76/1.15/.92/0/\sigma_y,2.76/1.15/-.48/-.40/\tau_{yx},2.76/1.15/0/.58/\tau_{yz},1.61/1.94/0/.92/\sigma_z,1.61/1.94/-.37/-.32/\tau_{zx},1.61/1.94/.78/0/\tau_{zy}}
+ \draw[->,thick] (\x,\y)--++(\dx,\dy) node[above right,inner sep=1pt] {$\l$};
+\end{tikzpicture}

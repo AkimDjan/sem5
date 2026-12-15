@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+ \draw[axis] (-3.5,0)--(3.5,0);
+ \draw[accent,thick] (-2,0)--(2,0);
+ \foreach \pos/\lab in {-2.85/{-1-1/n},-2/{-1},0/{0},2/{1},2.85/{1+1/n}} {
+   \draw (\pos,.08)--(\pos,-.08) node[below] {$\lab$};
+ }
+ \fill[white] (-2.85,0) circle (1.6pt) (2.85,0) circle (1.6pt);
+ \draw (-2.85,0) circle (1.6pt) (2.85,0) circle (1.6pt);
+\end{tikzpicture}

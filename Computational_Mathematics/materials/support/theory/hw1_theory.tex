@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{CMU Serif}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{CMU Sans Serif}}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[unicode,colorlinks=true,linkcolor=navy,urlcolor=teal,pdfencoding=auto]{hyperref}
+\definecolor{navy}{HTML}{19384D}
+\definecolor{teal}{HTML}{147D83}
+\definecolor{muted}{HTML}{5C6870}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Вычислительная математика}
+\fancyhead[R]{\small\sffamily\color{muted}Домашнее задание 1}
+\fancyfoot[L]{\scriptsize\sffamily\color{muted}Теоретические задачи}
+\fancyfoot[R]{\small\sffamily\color{muted}\thepage\,/\,\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.06}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=4pt,topsep=3pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\newcounter{taskcount}
+\newcommand{\task}[3]{%
+  \ifnum\value{taskcount}>0\clearpage\fi
+  \stepcounter{taskcount}%
+  \pdfbookmark[0]{Задача #1}{task\arabic{taskcount}}%
+  {\large\sffamily\bfseries\color{navy}Задача #1\par}%
+  {\normalsize\sffamily\bfseries\color{navy}#2\par}%
+  {\footnotesize\color{muted}Задачник Демченко, часть I, 2-е изд., 2017. #3\par}%
+  \vspace{1pt}{\color{teal}\hrule height .7pt}\vspace{6pt}}
+\hypersetup{pdftitle={Вычислительная математика. ДЗ 1. Теоретические задачи},
+  pdfsubject={Полные решения задач из сборника под редакцией В. В. Демченко}}
+\begin{document}
+{\small\sffamily\bfseries\color{teal}ВЫЧИСЛИТЕЛЬНАЯ МАТЕМАТИКА\par}
+{\LARGE\sffamily\bfseries\color{navy}Домашнее задание 1\par}
+{\normalsize\color{muted}Полные решения теоретических задач\par}
+\vspace{5pt}
+
+\task{2.1.1}{Взвешенная максимум-норма}{с. 18}
+
+\textbf{Условие.} Доказать, что $N(x)=\max_{1\le k\le n}d_k|x_k|$ при $d_k>0$ является нормой.
+
+\textbf{Опора.} Семинар 2, раздел о векторных нормах. Проверим три аксиомы для всех $x,y\in\mathbb R^n$ и $\alpha\in\mathbb R$.
+
+\textbf{1. Положительная определённость.} Все $d_k|x_k|\ge0$, поэтому $N(x)\ge0$. Если максимум равен нулю, то $0\le d_k|x_k|\le0$ при каждом $k$. Из $d_k>0$ следует $x_k=0$. При $x=0$ максимум равен нулю.
+
+\textbf{2. Однородность.} Множитель $|\alpha|\ge0$ можно вынести за максимум:
+
+\[
+N(\alpha x)=\max_k d_k|\alpha x_k|=|\alpha|\max_k d_k|x_k|=|\alpha|N(x).
+\]
+
+
+
+\textbf{3. Неравенство треугольника.} Для любого $k$
+
+\[
+d_k|x_k+y_k|\le d_k|x_k|+d_k|y_k|\le N(x)+N(y).
+\]
+
+
+Правая часть одинакова для всех $k$. Берём максимум слева и получаем $N(x+y)\le N(x)+N(y)$.
+
+\textbf{Ответ.} Все три аксиомы выполнены. При $d_j=0$ первая аксиома нарушилась бы на $j$-м единичном векторе.
+\task{2.3.7}{Сходимость метода Зейделя}{с. 48}
+
+\textbf{Условие.} В обоих пунктах
+
+\[
+A=\begin{pmatrix}10&-1&2&-3\\-1&10&-2&3\\2&-2&10&-3\\-3&3&-3&10\end{pmatrix},
+\qquad x^{(0)}=(4,3,2,1)^T.
+\]
+
+
+В пункте а) $b=(1,2,3,4)^T$, в пункте б) $b=(4,3,2,1)^T$. Сходится ли метод Зейделя?
+
+\textbf{Опора.} Семинар 3, с. 4--5. Итерация Зейделя имеет вид $(L+D)x^{(p+1)}=b-Ux^{(p)}$. Достаточное условие сходимости при любом $x^{(0)}$ --- вещественная симметричная положительно определённая матрица $A$.
+
+\textbf{Проверка условий.} Видно, что $A^T=A$. Диагональ равна $10$, а суммы модулей вне диагонали по строкам равны $6,6,7,9$. Из $2|x_ix_j|\le x_i^2+x_j^2$ и симметричности получаем
+
+\[
+\begin{aligned}
+x^TAx
+&=\sum_i 10x_i^2+2\sum_{i<j}a_{ij}x_ix_j\\
+&\ge\sum_i\left(10-\sum_{j\ne i}|a_{ij}|\right)x_i^2\\
+&=4x_1^2+4x_2^2+3x_3^2+x_4^2>0\quad(x\ne0).
+\end{aligned}
+\]
+
+
+Следовательно, $A^T=A>0$, теорема применима. Матрица одинакова в обоих пунктах. Правая часть меняет решение, а матрица перехода $R=-(L+D)^{-1}U$ остаётся той же.
+
+\textbf{Ответ.} Метод сходится в обоих пунктах для любого начального приближения, в том числе для заданного.
+\task{2.3.13}{Необходимое и достаточное условие Зейделя}{с. 49--50}
+
+\textbf{Условие.} Найти условия сходимости метода Зейделя с любого $x^{(0)}$ для матриц
+
+\[
+A_a=\begin{pmatrix}\alpha&\beta&\alpha\\\beta&\alpha&\beta\\0&\beta&\alpha\end{pmatrix},
+\qquad A_b=\begin{pmatrix}0&\beta&\alpha\\\beta&\alpha&\beta\\\alpha&\beta&\alpha\end{pmatrix}.
+\]
+
+
+
+\textbf{Опора.} Семинар 3, с. 4--5. При обратимой $L+D$ матрица итерации $R=-(L+D)^{-1}U$. Поэтому
+
+\[
+\det(\lambda E-R)=\frac{\det\bigl(\lambda(L+D)+U\bigr)}{\det(L+D)}.
+\]
+
+
+Критерий сходимости --- все корни числителя по модулю меньше единицы.
+
+\textbf{а)} Так как $L+D$ нижнетреугольная с диагональю $\alpha$, нужно $\alpha\ne0$. Вынесем $\alpha$ из каждой строки, положив $t=\beta/\alpha$:
+
+\[
+\begin{aligned}
+\frac{\det\bigl(\lambda(L+D)+U\bigr)}{\alpha^3}
+&=\det\begin{pmatrix}\lambda&t&1\\\lambda t&\lambda&t\\0&\lambda t&\lambda\end{pmatrix}\\
+&=\lambda(\lambda^2-\lambda t^2)-t(\lambda^2t)+\lambda^2t^2\\
+&=\lambda^2(\lambda-t^2).
+\end{aligned}
+\]
+
+
+Корни --- $0,0,t^2$. Значит, $t^2<1$, то есть $|\beta|<|\alpha|$. При равенстве модулей один корень равен $1$.
+
+\textbf{б)} В исходном порядке $a_{11}=0$, поэтому первый шаг Зейделя для $x_1$ не определён. Сделаем предварительную перестановку \textbf{уравнений} $1\leftrightarrow3$. Вместе со строками $A_b$ переставляем компоненты $b$, получая матрицу $A_a$ и правую часть $(b_3,b_2,b_1)^T$. Метод теперь имеет тот же характеристический определитель, что в пункте а). Перестановка сохраняет решения СЛАУ и задаёт порядок уравнений, для которого проверен критерий.
+
+\textbf{Ответ.} $\boxed{|\beta|<|\alpha|}$ для пункта а) и для пункта б) после перестановки. Строгое неравенство уже предполагает $\alpha\ne0$.
+\task{2.3.19(а)}{Простая итерация с параметром}{с. 51}
+
+\textbf{Условие.} При $\tau=1/2$ исследовать сходимость с любого $x^{(0)}$ для
+
+\[
+A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix},
+\qquad x^{(p+1)}=(E-\tau A)x^{(p)}+\tau b.
+\]
+
+
+
+\textbf{Опора.} Семинар 3, с. 3, общий МПИ $x^{(p+1)}=Rx^{(p)}+F$. Критерий --- $|\lambda_i(R)|<1$ для всех $i$. Здесь $R=E-A/2$ и $F=b/2$.
+
+\textbf{Применение критерия.} Выпишем матрицу перехода:
+
+\[
+R=\frac12\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}.
+\]
+
+
+Максимальная сумма модулей по строкам равна $1$. Поэтому достаточное условие $\|R\|_\infty<1$ здесь неприменимо. Используем спектральный критерий. Разлагаем по первой строке:
+
+\[
+\det(\lambda E-R)=\lambda(\lambda^2-1/4)-\lambda/4
+=\lambda(\lambda^2-1/2).
+\]
+
+
+Следовательно, $\lambda_i(R)=0,\pm1/\sqrt2$. Все модули меньше $1$. Из критерия следует $R^p\to0$, а $E-R=A/2$ обратима. Значит, предельная неподвижная точка решает $Ax=b$.
+
+\textbf{Ответ.} $\boxed{\text{Да, метод сходится из любого }x^{(0)}}$. В печатном указателе ответов подпункт а) помечен «нет». Для матрицы и шага из условия это расходится с характеристическим многочленом выше.
+\task{3.2.35}{Максимальный порядок итерации для корня пятой степени}{с. 81}
+
+\textbf{Условие.} Подобрать $A,B,C$, чтобы итерация
+
+\[
+x^{(p+1)}=F(x^{(p)}),\qquad F(x)=Ax+\frac{Ba}{x^4}+\frac{Ca^2}{x^9}
+\]
+
+
+имела максимальный порядок сходимости к $x^*=\sqrt[5]{a}$.
+
+\textbf{Опора.} Семинар 5, с. 1, теорема о порядке сходимости итерации. Если $F(x^*)=x^*$, производные с первой по $(n-1)$-ю равны нулю в $x^*$ и $F^{(n)}(x^*)\ne0$, то разложение Тейлора даёт ведущий член ошибки порядка $n$. Рассматриваем $a\ne0$. Тогда $x^*\ne0$ и $F$ гладкая в окрестности корня. При $a=0$ корень известен сразу, а исходная формула в нуле содержит деление на ноль.
+
+\textbf{Подбор коэффициентов.} Обозначим $x^*=r$, тогда $a=r^5$. Из условия неподвижной точки получаем $A+B+C=1$. Далее
+
+\[
+F'(x)=A-\frac{4Ba}{x^5}-\frac{9Ca^2}{x^{10}},\qquad
+F''(x)=\frac{20Ba}{x^6}+\frac{90Ca^2}{x^{11}}.
+\]
+
+
+Поэтому $F'(r)=F''(r)=0$ даёт $A-4B-9C=0$ и $20B+90C=0$. Из последней формулы $B=-9C/2$, из предыдущей $A=-9C$. Подстановка в первое уравнение даёт $-25C/2=1$. Итак,
+
+\[
+A=\frac{18}{25},\qquad B=\frac9{25},\qquad C=-\frac2{25}.
+\]
+
+
+
+\textbf{Проверка порядка.} $F'''(r)=(-120B-990C)/r^2=36/r^2\ne0$. По Тейлору для $\varepsilon^{(p)}=x^{(p)}-r$
+
+\[
+\varepsilon^{(p+1)}=\frac6{r^2}(\varepsilon^{(p)})^3+O((\varepsilon^{(p)})^4).
+\]
+
+
+Для достаточно малой ошибки отсюда следует $|\varepsilon^{(p+1)}|\le K|\varepsilon^{(p)}|^3$ и $K|\varepsilon^{(p)}|^2<1$, поэтому итерации остаются в окрестности корня и сходятся. Порядок выше трёх требовал бы $F'''(r)=0$, а первые три условия уже однозначно определили коэффициенты.
+
+\textbf{Ответ.} $\boxed{(A,B,C)=(18/25,9/25,-2/25),\quad n=3}$.
+\end{document}

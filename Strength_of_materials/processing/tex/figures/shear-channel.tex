@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1.92cm,y=1.17cm,font=\small]
+\draw[line width=1.24pt] (1,1)--(0,1)--(0,-1)--(1,-1);
+\draw[->,thick] (.80,1)--(.31,1);
+\draw[->,thick] (0,.54)--(0,-.3);
+\draw[->,thick] (.24,-1)--(.77,-1);
+\draw[->] (-.16,0)--(1.23,0) node[right] {$z$};
+\fill (-.375,0) circle (.038) node[above left] {Центр изгиба};
+\draw[->,very thick] (-.375,0)--(-.375,-.86) node[below] {$Q_y$};
+\draw[<->] (-.375,.24)--(0,.24) node[midway,above] {$3b/8$};
+\begin{scope}[xshift=4.5cm]
+\draw[line width=.83pt] (1,1)--(0,1)--(0,-1)--(1,-1);
+\draw[thick] (1,1)--(0,1.37)--(0,1);
+\draw[thick] (1,-1)--(0,-1.37)--(0,-1);
+\draw[thick,domain=-1:1,samples=36] plot ({-.37*(1.5-.5*\x^2)},\x);
+\draw[thick] (-.37,1)--(0,1) (-.37,-1)--(0,-1);
+\node[left] at (-.56,0) {$3/2$}; \node[above left] at (0,1.37) {$1$};
+\node[below] at (.57,-1.51) {$|\tau|/(|k|\delta b^2)$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\small]
+\draw[thick] (0,0) circle (.89) (0,0) circle (.76);
+\draw[dashed,->] (0:-.01) ++(38:.825) arc[start angle=38,end angle=306,radius=.825];
+\begin{scope}[xshift=5cm]
+\draw[thick] (17:.89) arc[start angle=17,end angle=343,radius=.89]
+  -- (343:.76) arc[start angle=343,end angle=17,radius=.76] -- cycle;
+\draw[<-] (.87,0)--(1.54,0) node[right] {разрез};
+\end{scope}
+\node[below] at (0,-.96) {Замкнутая труба};
+\node[below] at (5,-.96) {Труба с продольным разрезом};
+\end{tikzpicture}

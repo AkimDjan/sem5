@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+ \draw[axis] (-1.65,0)--(1.9,0) node[right] {$x$};
+ \draw[axis] (0,-.5)--(0,1.75) node[above] {$y$};
+ \draw[accent] (.74,.83) circle (.58);
+ \fill (.74,.83) circle (1.2pt) node[below right] {$z_0$};
+ \draw[axis] (2.03,.91) to[bend left=17] node[above] {$f$} (3.18,.91);
+ \begin{scope}[xshift=4.95cm]
+  \draw[axis] (-1.6,0)--(1.5,0) node[right] {$u$};
+  \draw[axis] (0,-.5)--(0,1.75) node[above] {$v$};
+  \draw[accent,rotate around={-15:(-.7,.83)}] (-.7,.83) ellipse (.54 and .36);
+  \fill (-.7,.83) circle (1.2pt) node[below] {$w_0$};
+ \end{scope}
+\end{tikzpicture}

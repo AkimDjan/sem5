@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1.45cm,y=.9cm,font=\small]
+\fixedend{0}{1}{-1}
+\draw[very thick] (0,.75)--(4,.375) (0,-.75)--(4,-.375) (4,-.375)--(4,.375);
+\draw[dashed] (0,.51)--(4,.51) (0,-.51)--(4,-.51);
+\draw[->,gray] (0,0)--(4.62,0) node[right] {$x$};
+\draw[<->] (-.47,-.75)--(-.47,.75) node[midway,left] {$2d$};
+\draw[<->] (4.45,-.375)--(4.45,.375) node[pos=.29,right] {$d$};
+\draw[<->] (0,-1.14)--(4,-1.14) node[midway,below] {$\ell$};
+\draw[->,thick] (4.37,.59) arc[start angle=-90,end angle=198,radius=.25];
+\node[above] at (4.37,1.12) {$M$};
+\node[above] at (1.8,.97) {Цилиндр диаметром \(d_1\)};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1.25cm,y=.71cm,font=\small]
+\plotaxis{5.43}{N/(qa)}{1,3,5}
+\draw[thick] (0,.24)--(1,.24)--(1,-.72)--(3,-.72)--(5,.24);
+\node[above] at (.54,.24) {$1$};\node[below] at (2,-.72) {$-3$};
+\node[right] at (5,.24) {$1$};
+\begin{scope}[yshift=-1.74cm]
+\plotaxis{5.43}{\sigma_x/(qa/F),\ \varepsilon_x/(qa/EF)}{1,3,5}
+\draw[thick] (0,.08)--(1,.08)--(1,-.24)--(3,-.24)--(3,-.72)--(5,.24);
+\node[above] at (.49,.09) {$1/3$};\node[below] at (1.84,-.24) {$-1$};
+\node[below] at (3,-.72) {$-3$};\node[right] at (5,.24) {$1$};
+\end{scope}
+\begin{scope}[yshift=-3.57cm]
+\plotaxis{5.43}{\delta/(qa^2/EF)}{1,3,5}
+\draw[thick] (0,0)--(1,.063)--(3,-.32);
+\draw[thick,domain=3:5,samples=40] plot (\x,{.19*((\x-3)^2-3*(\x-3)-5/3)});
+\node[above] at (1,.063) {$1/3$};\node[below left] at (3,-.32) {$-5/3$};
+\node[below] at (4.5,-.75) {$-47/12$};\node[right] at (5,-.7) {$-11/3$};
+\end{scope}
+\end{tikzpicture}

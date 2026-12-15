@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=.85]
+ \fill[blue!10,even odd rule] (0,0) circle (1.05) (0,0) circle (.42);
+ \draw[accent] (0,0) circle (1.05) (0,0) circle (.42);
+ \draw[axis] (-1.22,0)--(1.22,0);
+ \draw[axis] (0,-1.21)--(0,1.27);
+ \draw[thin] (210:.75)--(30:.75);
+ \fill (210:.75) circle (1.2pt) node[below left] {$-z$};
+ \fill (30:.75) circle (1.2pt) node[above right] {$z$};
+ \draw[math vector] (1.65,.10)--(3.04,.10) node[midway,above] {$z\mapsto z^2$};
+ \begin{scope}[xshift=4.52cm]
+   \fill[blue!10,even odd rule] (0,0) circle (1.1025) (0,0) circle (.1764);
+   \draw[accent] (0,0) circle (1.1025) (0,0) circle (.1764);
+   \draw[axis] (-1.22,0)--(1.22,0);
+   \draw[axis] (0,-1.21)--(0,1.27);
+   \fill (60:.5625) circle (1.2pt) node[above right] {$z^2$};
+ \end{scope}
+\end{tikzpicture}

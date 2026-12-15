@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small]
+\draw[rounded corners=7pt,line width=2pt] (0,-.82) rectangle (2.2,.82);
+\draw[->,thick] (.6,.65)--(1.53,.65) node[midway,below] {$q_s$};
+\draw[->,thick] (2.02,.42)--(2.02,-.42);
+\draw[->,thick] (1.53,-.65)--(.6,-.65);
+\draw[->,thick] (.18,-.42)--(.18,.42);
+\node at (1.1,0) {$F_m$};
+\node[below] at (1.1,-1) {Замкнутый контур};
+\begin{scope}[xshift=4.67cm]
+\draw[line width=2pt] (1.26,.83)--(0,.83)--(0,-.83)--(1.26,-.83);
+\node[left] at (0,0) {$S_2,\delta_2$};\node[above] at (.6,.83) {$S_1,\delta_1$};
+\node[below] at (.6,-.83) {$S_3,\delta_3$};
+\node[below] at (.63,-1.25) {Открытый профиль};
+\end{scope}
+\end{tikzpicture}

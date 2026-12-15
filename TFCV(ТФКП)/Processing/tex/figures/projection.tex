@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+ \begin{scope}[rotate=14]
+  \draw[math vector] (0,0)--(2.4,0) node[right] {$e^{i\varphi}$};
+  \draw[math vector] (0,0)--(0,1.65) node[above] {$ie^{i\varphi}$};
+  \draw[math vector,accent] (0,0)--(1.65,1.15) node[above right] {$z$};
+  \draw[guide] (0,1.15)--(1.65,1.15)--(1.65,0) node[below] {$P_\varphi z$};
+ \end{scope}
+ \begin{scope}[xshift=5.7cm,yshift=.7cm]
+  \foreach \k in {0,...,4} {\coordinate (P\k) at ({-126+72*\k}:1.1);}
+  \foreach \i/\j in {0/1,1/2,2/3,3/4,4/0}
+    \draw[oriented] (P\i)--(P\j);
+  \node[below] at ($(P0)!.5!(P1)$) {$e^{i\theta}$};
+  \node[right] at ($(P1)!.55!(P2)$) {$e^{i(\theta+2\pi/5)}$};
+  \node[left] at ($(P4)!.6!(P0)$) {$e^{i(\theta+8\pi/5)}$};
+ \end{scope}
+\end{tikzpicture}

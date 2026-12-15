@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\small]
+\draw[thick] (-1.78,0) .. controls (-1.15,1.46) and (.88,1.52) .. (1.58,.76)
+ .. controls (2.03,-.06) and (1.11,-1.0) .. (.31,-.95)
+ .. controls (-1.43,-1.02) and (-1.85,-.54) .. cycle;
+\draw[fill=gray!16,thick] (.22,.10) ellipse (.27 and 1.02);
+\draw[dashed] (.12,-1.18)--(.36,1.3);
+\node at (-.9,.03) {$G_1$};\node at (.96,.07) {$G_2$};
+\draw[->,thick] (-1.98,-.69)--(-1.31,-.45) node[pos=0,left] {$P_1$};
+\draw[->,thick] (-1.3,1.22)--(-.97,.89) node[pos=0,above] {$P_2$};
+\draw[->,thick] (1.88,1.22)--(1.37,.89) node[pos=0,above] {$P_3$};
+\draw[->,thick] (1.88,-.72)--(1.37,-.57) node[pos=0,right] {$P_4$};
+\begin{scope}[xshift=5.1cm]
+\draw[thick] (.19,-.92) .. controls (-1.2,-.88) and (-2.05,-.32) .. (-1.58,.24)
+ .. controls (-1.45,.83) and (-.47,1.13) .. (.22,1.12);
+\draw[fill=gray!16,thick] (.22,.10) ellipse (.27 and 1.02);
+\fill (.22,.1) circle (1.4pt) node[above left] {$A$};
+\node at (-.85,.1) {$G_1$};
+\draw[->,thick] (-1.98,-.69)--(-1.31,-.45) node[pos=0,left] {$P_1$};
+\draw[->,thick] (-1.3,1.22)--(-.97,.89) node[pos=0,above] {$P_2$};
+\foreach \y/\h in {-.56/-.18,0/.14,.52/.45} \draw[->,thick] (1.1,\h)--(.29,\y);
+\node[right] at (.97,.75) {силы со стороны \(G_2\)};
+\end{scope}
+\end{tikzpicture}

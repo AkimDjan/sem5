@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\foreach \angle in {0,120,240}{
+ \draw[accent,very thick] (0,0)--(\angle:.83);
+ \draw[guide] (\angle:.83)--(\angle:1.35);}
+\draw[axis] (1.49,0)--(2.75,0);
+\begin{scope}[xshift=4cm]
+ \draw[accent] (0,0) circle (.96);
+ \foreach \angle in {0,120,240}{\draw[guide] (0,0)--(\angle:.96);}
+ \fill (0,0) circle (1.2pt) node[below right] {$0$};
+\end{scope}
+\end{tikzpicture}

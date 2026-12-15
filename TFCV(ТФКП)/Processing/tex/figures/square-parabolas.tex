@@ -1,0 +1,18 @@
+\begin{tikzpicture}
+ \draw[axis] (-1.3,0)--(1.6,0) node[right] {$x$};
+ \draw[axis] (0,-1.15)--(0,1.4) node[above] {$y$};
+ \draw[accent] (-1.3,.65)--(1.5,.65) node[right] {$y=b$};
+ \draw[accent,dashed] (.65,-1.12)--(.65,1.2) node[above] {$x=c$};
+ \draw[math vector] (2.45,.14)--(3.55,.14) node[midway,above] {$z^2$};
+ \begin{scope}[xshift=6cm]
+   \draw[axis] (-2,0)--(2,0) node[right] {$u$};
+   \draw[axis] (0,-1.59)--(0,1.68) node[above] {$v$};
+   \draw[accent,domain=-1:1,samples=51] plot ({\x*\x-.58},{2*sqrt(.58)*\x});
+   \draw[accent,dashed,domain=-1:1,samples=51] plot ({.58-\x*\x},{2*sqrt(.58)*\x});
+   \draw[guide] (-1.16,-1.4)--(-1.16,1.4);
+   \draw[guide] (1.16,-1.4)--(1.16,1.4);
+   \fill (0,0) circle (1.15pt) node[below right] {$F$};
+   \node[below left] at (-.58,0) {$-b^2$};
+   \node[below right] at (.58,0) {$c^2$};
+ \end{scope}
+\end{tikzpicture}
