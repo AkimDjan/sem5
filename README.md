@@ -15,6 +15,7 @@
 | [Сопромат](Strength_of_materials/) | [Сопромат с нуля](Strength_of_materials/materials/Sopromat_from_zero.pdf) | [44 вопроса к зачёту](Strength_of_materials/materials/Sopromat_44_tickets.pdf) |
 | [ТФКП](TFCV%28ТФКП%29/) | [Затеханные лекции](TFCV%28ТФКП%29/ТФКП%20лекции/ТФКП_Лекции_тех.pdf) | [Расписанные билеты](TFCV%28ТФКП%29/ТФКП%20лекции/ТФКП%20-%20Экзаменационные%20билеты.pdf) |
 | [ТАУ](Theory_of_automatic_control/) | [ТАУ с нуля](Theory_of_automatic_control/Методичка/ТАУ%20с%20нуля.pdf) | [Теормин на 34 вопроса](Theory_of_automatic_control/Теормин/Теорминимум%20—%2034%20вопроса.pdf) |
+| [Матлог](Math_Log_and_Theor_Alg/) | [Лекции](Math_Log_and_Theor_Alg/Лекции/) и [семинары](Math_Log_and_Theor_Alg/Семинары/) | [Теормин](Math_Log_and_Theor_Alg/Зачёт/teorminimum.pdf) и [типовые задачи](Math_Log_and_Theor_Alg/Зачёт/tipovye_zadachi.pdf) |
 
 ## Из интересного в репозитории
 
@@ -25,6 +26,7 @@
 5. **Сопромат.** Начните с [фотографий вопросов](Strength_of_materials/materials/program/) и пособия по 44 вопросам. В [подборке для подготовки](Strength_of_materials/materials/study/) есть типовые задачи с решениями, формулы, печатные конспекты лекций и семинаров, план на неделю. Вопросы в `04_exam_tickets.pdf` восстановлены по курсу.
 6. **ТФКП.** К семестровой пригодятся [алгоритмы решения задач](TFCV%28ТФКП%29/семестровая/SKR_algos.pdf), [варианты прошлых лет с ответами](TFCV%28ТФКП%29/семестровая/) и [10 семинаров Скубачевского](TFCV%28ТФКП%29/семинары%20скубачевского/). Билеты расписаны по программе ПИШ ФАЛТ 2025/2026. Сверяйте формулировки с программой своего года.
 7. **Теория автоматического управления.** [12 лекций](Theory_of_automatic_control/Лекции/), [условие и решение домашки](Theory_of_automatic_control/Задание/), [ноутбук к защите](Theory_of_automatic_control/Задание/ДЗ_по_ТАУ_защита.ipynb) и [оригиналы вопросов к теормину](Theory_of_automatic_control/Теормин/Теормин_фотографии.pdf).
+8. **Математическая логика и теория алгоритмов.** К зачёту посмотрите [правила сдачи осенью 2026 года](Math_Log_and_Theor_Alg/Зачёт/exam_rules_autumn_2026.pdf), прорешайте [типовые задачи](Math_Log_and_Theor_Alg/Зачёт/tipovye_zadachi.pdf) и сверьтесь с [решениями](Math_Log_and_Theor_Alg/Зачёт/resheniya.pdf).
 
 ## Лабораторные по физике
 

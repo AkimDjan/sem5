@@ -76,6 +76,13 @@ tectonic-cache/
 /Computational_Mathematics/materials/seminars/README.md
 /Computational_Mathematics/materials/seminars/word docs and presentations/*.docx
 
+# Матлог. Из временной папки нужны только исходники пособий к зачёту.
+!/Math_Log_and_Theor_Alg/tmp/
+/Math_Log_and_Theor_Alg/tmp/*
+!/Math_Log_and_Theor_Alg/tmp/teorminimum.tex
+!/Math_Log_and_Theor_Alg/tmp/tipovye_zadachi.tex
+!/Math_Log_and_Theor_Alg/tmp/resheniya.tex
+
 # УМФ. Эти лекции полностью совпадают с 11, 13 и 14 во втором семестре.
 /Equations_of_mathematical_physics_I(V_semester)/lections/Лекции/lecture_11.pdf
 /Equations_of_mathematical_physics_I(V_semester)/lections/Лекции/lecture_13.pdf
