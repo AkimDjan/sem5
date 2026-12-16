@@ -73,8 +73,8 @@ tectonic-cache/
 !/Computational_Mathematics/materials/support/theory/
 /Computational_Mathematics/materials/support/theory/*
 !/Computational_Mathematics/materials/support/theory/*.tex
-/Computational_Mathematics/materials/seminars/README.md
-/Computational_Mathematics/materials/seminars/word docs and presentations/*.docx
+/Computational_Mathematics/materials/seminars/*
+!/Computational_Mathematics/materials/seminars/*.pdf
 
 # Матлог. Из временной папки нужны только исходники пособий к зачёту.
 !/Math_Log_and_Theor_Alg/tmp/
