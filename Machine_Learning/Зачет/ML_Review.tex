@@ -1,0 +1,267 @@
+% UTF-8. Compile with XeLaTeX (two passes) or Tectonic.
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,left=20mm,right=20mm,top=19mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Arial}{\setmainfont{Arial}\setsansfont{Arial}}{\setmainfont{DejaVu Sans}\setsansfont{DejaVu Sans}}
+\usepackage[russian]{babel}
+\selectlanguage{russian}
+\usepackage{amsmath}
+% Scalable Computer Modern faces work at both full and index sizes.
+\DeclareFontFamily{OMS}{cmsy}{\skewchar\font48}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-> cmsy10}{}
+\DeclareFontFamily{OML}{cmm}{\skewchar\font127}
+\DeclareFontShape{OML}{cmm}{m}{it}{<-> cmmi10}{}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<-> cmr10}{}
+\usepackage{array,tabularx,booktabs}
+\usepackage{xcolor,fancyhdr,titlesec,pict2e}
+\usepackage[unicode,colorlinks=true,linkcolor=teal!75!black,urlcolor=teal!75!black,bookmarksopen=false,bookmarksnumbered=true,bookmarksdepth=2]{hyperref}
+\hypersetup{pdftitle={Машинное обучение. Краткое повторение},pdfsubject={85 вопросов первого семестра}}
+\definecolor{Navy}{HTML}{182D43}
+\definecolor{Teal}{HTML}{117269}
+\definecolor{Muted}{HTML}{526678}
+\definecolor{Pale}{HTML}{EAF3F3}
+\definecolor{Line}{HTML}{D8E4EB}
+\definecolor{Blue}{HTML}{235FA7}
+\definecolor{Orange}{HTML}{B4452A}
+\color{Navy}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt plus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\interdisplaylinepenalty=10000
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\LARGE\bfseries\color{Navy}}{\textcolor{Teal}{\thesection}}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Navy}}{\textcolor{Teal}{\thesubsection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{13pt}{4pt}
+\fancypagestyle{exam}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0.4pt}%
+  \fancyhead[L]{\footnotesize\color{Teal}\textbf{МАШИННОЕ ОБУЧЕНИЕ}}%
+  \fancyhead[R]{\footnotesize\color{Muted}Повторение   /   85 вопросов}%
+  \fancyfoot[L]{\footnotesize\color{Muted}МФТИ   /   Машинное обучение}%
+  \fancyfoot[R]{\footnotesize\color{Muted}\thepage}}
+\pagestyle{exam}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\E}{\operatorname{\mathrm E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\sigmoid}{\sigma}
+\DeclareMathOperator{\logit}{logit}
+\DeclareMathOperator{\Argmin}{arg\,min}
+\DeclareMathOperator{\Argmax}{arg\,max}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\med}{median}
+\DeclareMathOperator{\IQR}{IQR}
+\newcommand{\score}{\operatorname{score}}
+\newcommand{\sourceinfo}[1]{\par{\small\color{Muted}#1\par}\medskip}
+\newcommand{\plotcaption}[1]{\par\smallskip{\small\color{Muted}#1\par}}
+
+\newcommand{\reserve}[1]{\par\vskip0pt plus #1\penalty-8\vskip0pt plus -#1\vskip#1\penalty9999\vskip-#1\relax}
+\renewcommand{\arraystretch}{1.2}
+\begin{document}
+\fontsize{11.3}{13.9}\selectfont
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+
+
+\clearpage\section{Основы машинного обучения}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{1.1 AI, ML и DL}{q1.1}{\bfseries\color{Teal}1.1\quad AI, ML и DL\par}\vspace{2pt}AI объединяет методы решения интеллектуальных задач. ML — часть AI, в которой правило находят по данным. DL — часть ML с глубокими нейросетями. Для таблиц часто берут регрессию или деревья на CPU и вручную создают признаки. Для текста и изображений глубокие сети сами учат представления, часто требуют GPU и сложнее интерпретируются.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{1.2 Парадигма обучения}{q1.2}{\bfseries\color{Teal}1.2\quad Парадигма обучения\par}\vspace{2pt}В обычной программе человек пишет правило и подаёт данные. В ML он задаёт семейство $f_\theta$ и критерий качества. При обучении по примерам подбирают параметры $\hat\theta$, при инференсе применяют готовое правило $\hat y=f_{\hat\theta}(x)$ к новому объекту.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{1.3 Обучение с учителем}{q1.3}{\bfseries\color{Teal}1.3\quad Обучение с учителем\par}\vspace{2pt}На вход обучения подают пары $(x_i,y_i)$, на выходе получают модель. При прогнозе ей известен только $x$. Регрессия предсказывает одно или несколько чисел, например цену, и часто минимизирует MSE. Классификация определяет класс или вероятности, например спам по письму. Примеры — линейная и логистическая регрессии, деревья.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{1.4 Без учителя и с подкреплением}{q1.4}{\bfseries\color{Teal}1.4\quad Без учителя и с подкреплением\par}\vspace{2pt}Без учителя даны только объекты $X$. k-means ищет группы, PCA сокращает размерность, по малой плотности можно выявлять аномалии. При обучении с подкреплением агент наблюдает состояние, действует, получает награду и учится выбирать действия ради максимальной ожидаемой суммарной награды.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{1.5 Типы признаков}{q1.5}{\bfseries\color{Teal}1.5\quad Типы признаков\par}\vspace{2pt}Признак — измеримое свойство объекта. Числовые признаки бывают дискретными и непрерывными, категориальные — номинальными и порядковыми. Бинарный признак имеет два значения. Отдельно выделяют время, пространственные данные, текст, изображения и звук. Числовой код города остаётся категорией.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{1.6 Feature engineering}{q1.6}{\bfseries\color{Teal}1.6\quad Feature engineering\par}\vspace{2pt}Преобразуем исходные поля в признаки, по которым закономерность проще обнаружить. Например, из дат заказов получаем давность последней покупки. Удачные признаки уменьшают шум и размерность, ускоряют обучение и могут снизить потребность в размеченных данных.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{1.7 Методы построения признаков}{q1.7}{\bfseries\color{Teal}1.7\quad Методы построения признаков\par}\vspace{2pt}Номинальные категории кодируют one-hot, упорядоченные — рангами. Масштаб важен для расстояний и штрафов, логарифм сжимает правый хвост, интервалы сглаживают шум. Произведения отражают взаимодействия, агрегаты описывают историю, PCA сжимает коррелированные столбцы. Преобразования подгоняют внутри train.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{1.8 Байесовский классификатор}{q1.8}{\bfseries\color{Teal}1.8\quad Байесовский классификатор\par}\vspace{2pt}По Байесу $P(A\mid B)=P(B\mid A)P(A)/P(B)$. При условной независимости признаков считаем $s_k=P(C_k)\prod_j p(x_j\mid C_k)$, выбираем наибольший вес и нормируем веса их суммой. Для категорий берём частоты, для непрерывных признаков — плотности. У кота из лекции веса $0{,}0696$ и $0{,}012$ дают примерно $85{,}3\%$ за сиамскую породу.\par\end{minipage}
+
+\clearpage\section{EDA и предобработка данных}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{2.1 EDA и типы данных}{q2.1}{\bfseries\color{Teal}2.1\quad EDA и типы данных\par}\vspace{2pt}EDA изучает структуру, распределения и ошибки до моделирования. В таблице студент — идентификатор, полные годы и целые часы сна дискретны, балл числовой, предмет номинальный, форма обучения порядковая по слайду 9, стипендия бинарная. Bar plot показывает частоты категорий, гистограмма группирует числа по интервалам, box plot показывает квартили и выбросы.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{2.2 Центр и разброс}{q2.2}{\bfseries\color{Teal}2.2\quad Центр и разброс\par}\vspace{2pt}Для ряда $1,\,1,\,2,\,3,\,100$ среднее $21{,}4$, медиана 2, мода 1. У выброса сильнее всего влияние на среднее. Разброс описывают размах, IQR, $\mathrm{MAD}=\sum_i|x_i-\bar x|/n$, исправленная дисперсия $s^2=\sum_i(x_i-\bar x)^2/(n-1)$ и стандартное отклонение $s$.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{2.3 Подготовка и пропуски}{q2.3}{\bfseries\color{Teal}2.3\quad Подготовка и пропуски\par}\vspace{2pt}Данные очищают, сокращают и преобразуют. Проверяют типы, дубли, ошибки, пропуски. Удаление теряет данные, эксперт требует времени, константа создаёт искусственный пик, медиана устойчива к выбросам, но меняет разброс. Модель учитывает другие признаки ценой вычислений. Индикатор пропуска сохраняет сигнал об отсутствии.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{2.4 Шум и выбросы}{q2.4}{\bfseries\color{Teal}2.4\quad Шум и выбросы\par}\vspace{2pt}Шум — случайные искажения измерений, выброс — необычное наблюдение, иногда подлинное. Проверяют границы $Q_1-1{,}5\,\IQR$ и $Q_3+1{,}5\,\IQR$, расстояния и плотность. Capping ограничивает заданным порогом, винзоризация — квантилями. Ошибочное поле можно восстановить по модели.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{2.5 Преобразования}{q2.5}{\bfseries\color{Teal}2.5\quad Преобразования\par}\vspace{2pt}Стандартизация $(x-\bar x)/s$ выравнивает масштабы, min–max переводит в заданный диапазон, $x/10^h$ сдвигает запятую. Логарифм превращает отношения в разности, биннинг заменяет числа интервалами, агрегация объединяет категории, например города в регионы.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{2.6 Сокращение и отбор}{q2.6}{\bfseries\color{Teal}2.6\quad Сокращение и отбор\par}\vspace{2pt}Убирают шум и лишние затраты. Filter быстро оценивает признаки отдельно, рискуя упустить взаимодействия. Wrapper проверяет наборы по модели, добавляя или удаляя признаки, RFE удаляет наименее важные. Полный перебор даёт $2^p$ наборов. Embedded выполняет отбор внутри обучения, например L1, и зависит от модели.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{2.7 Полезность категории}{q2.7}{\bfseries\color{Teal}2.7\quad Полезность категории\par}\vspace{2pt}Джини $G=1-\sum p_k^2$ — вероятность разных классов в двух извлечениях с возвращением. Чистая группа даёт 0, максимум $1-1/K$. Из исходного $G$ вычитаем среднее по группам с весами их размеров. Для тарифа $0{,}48-0{,}16=0{,}32$, для города $0{,}48-0{,}47=0{,}01$. Тариф информативнее.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{2.8 Связь признаков}{q2.8}{\bfseries\color{Teal}2.8\quad Связь признаков\par}\vspace{2pt}Пирсон $r=\Cov(x,y)/(s_xs_y)$ измеряет линейную связь, Спирмен сравнивает ранги. Корреляция не доказывает причинность, возможна общая причина. Scatter plot выявляет форму, pair plot — попарные связи, heatmap — корреляции, box plot по группам — различия распределений. У категорий сравнивают условные доли.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{2.9 Главные компоненты}{q2.9}{\bfseries\color{Teal}2.9\quad Главные компоненты\par}\vspace{2pt}Центрируем данные и максимизируем дисперсию $w^\top Vw$ при $\|w\|=1$. Из условия Лагранжа $Vw=\lambda w$. Берём ортогональные собственные векторы в порядке убывания $\lambda$. Число компонент определяем по накопленной доле дисперсии $\sum_{j\le k}\lambda_j/\sum_j\lambda_j$ и качеству задачи.\par\end{minipage}
+
+\clearpage\section{Линейная регрессия}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{3.1 Модель регрессии}{q3.1}{\bfseries\color{Teal}3.1\quad Модель регрессии\par}\vspace{2pt}В модели $y=f(x)+\varepsilon$ линейность означает линейность по параметрам, поэтому $w_0+w_1x+w_2x^2$ подходит. В лекции предполагаются репрезентативность, точное измерение $X$, нулевое условное среднее ошибок, постоянная дисперсия и отсутствие корреляции между ошибками.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{3.2 Максимальное правдоподобие}{q3.2}{\bfseries\color{Teal}3.2\quad Максимальное правдоподобие\par}\vspace{2pt}Для независимого гауссовского шума общей дисперсии правдоподобие — произведение нормальных плотностей. При фиксированной дисперсии $-\ln L=\mathrm{const}+\|y-Xw\|^2/(2\sigma^2)$, поэтому минимизируем MSE. При полном столбцовом ранге $\hat w=(X^\top X)^{-1}X^\top y$.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{3.3 Гаусс–Марков и МНК}{q3.3}{\bfseries\color{Teal}3.3\quad Гаусс–Марков и МНК\par}\vspace{2pt}При полном ранге, $\E(\varepsilon\mid X)=0$ и $\Cov(\varepsilon\mid X)=\sigma^2 I$ МНК имеет минимальную дисперсию среди линейных несмещённых оценок. Нормальность не требуется. Обращение стоит $O(p^3)$, помогают итерационные методы. При коллинеарности помогают отбор и Ridge, при выбросах — MAE.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{3.4 Регуляризация}{q3.4}{\bfseries\color{Teal}3.4\quad Регуляризация\par}\vspace{2pt}К ошибке прибавляют $\lambda\Omega(w)$. L1 даёт ромб, зануляет веса, обычно требует итераций. L2 даёт круг, плавно сжимает веса, $X^\top X+\lambda I$ обратима при $\lambda>0$. Свободный член задаёт базовый уровень. Признаки масштабируют, чтобы единицы измерения не задавали силу штрафа.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{3.5 Потери, штраф и метрика}{q3.5}{\bfseries\color{Teal}3.5\quad Потери, штраф и метрика\par}\vspace{2pt}Потеря измеряет ошибку предсказания при обучении, регуляризатор штрафует сложность, метрика оценивает итоговое качество. MSE гладкая, сильно наказывает большие ошибки и минимальна на среднем. MAE растёт линейно, имеет излом в нуле и минимальна на медиане.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{3.6 Метрики регрессии}{q3.6}{\bfseries\color{Teal}3.6\quad Метрики регрессии\par}\vspace{2pt}MAE и RMSE измеряются в единицах цели, MSE — в квадрате единиц, MAPE проблемна при нулевых целях. $R^2=1-\mathrm{RSS}/\mathrm{SST}$ сравнивает с прогнозом средним. В МНК с константой на train это доля объяснённой вариации. Добавление признаков её не уменьшает. На test возможен минус, при постоянной цели знаменатель нулевой.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{3.7 Параметры и holdout}{q3.7}{\bfseries\color{Teal}3.7\quad Параметры и holdout\par}\vspace{2pt}Веса подбирают при обучении, гиперпараметры вроде глубины и силы штрафа выбирают по валидации. Большие ошибки на train и validation указывают на недообучение, малая на train при большой на validation — на переобучение. Holdout фиксирует одно разбиение для обучения, настройки и итоговой проверки.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{3.8 Кросс-валидация и утечка}{q3.8}{\bfseries\color{Teal}3.8\quad Кросс-валидация и утечка\par}\vspace{2pt}В k-fold каждый блок один раз проверочный, в Leave-One-Out $k=n$. Усредняют метрики, выбирают настройки, переобучают на всех доступных обучающих данных и один раз проверяют на test. Стратификация сохраняет доли, группы отделяют пользователей, время отделяет будущее. Масштабирование до разбиения даёт утечку.\par\end{minipage}
+
+\clearpage\section{Логистическая регрессия и метрики}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{4.1 Граница и отступ}{q4.1}{\bfseries\color{Teal}4.1\quad Граница и отступ\par}\vspace{2pt}При $y\in\{-1,+1\}$ класс определяет знак $s=w^\top x+b$. Вектор $w$ перпендикулярен границе и направлен в положительный класс. Функциональный отступ $M=ys$ положителен при верном ответе, отрицателен при ошибке. Геометрический отступ равен $M/\|w\|$.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{4.2 Логистическая регрессия}{q4.2}{\bfseries\color{Teal}4.2\quad Логистическая регрессия\par}\vspace{2pt}Логарифм шансов $\ln[p/(1-p)]=s$, поэтому $p=\sigma(s)=1/(1+e^{-s})$. Верны $1-\sigma(s)=\sigma(-s)$ и $\sigma'=\sigma(1-\sigma)$. При калибровке среди объектов с прогнозом около $0{,}8$ примерно $80\%$ положительных. Сравнивают средний прогноз и долю положительных по интервалам.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{4.3 Потери от отступа}{q4.3}{\bfseries\color{Teal}4.3\quad Потери от отступа\par}\vspace{2pt}Индикатор $\mathbf1_{\{M\le0\}}$ даёт ступеньку без полезного градиента. Парабола $(1-M)^2$ гладкая, но штрафует и слишком большие верные отступы. $\ln(1+e^{-M})$ плавно убывает к нулю. Это $-\ln\sigma(M)$, то есть отрицательный логарифм вероятности истинной метки. Сумма соответствует ММП.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{4.4 Accuracy и balanced accuracy}{q4.4}{\bfseries\color{Teal}4.4\quad Accuracy и balanced accuracy\par}\vspace{2pt}В матрице ошибок строки задают истинные классы, столбцы — прогнозы. При нулевой гипотезе «объект отрицательный» FP — ошибка I рода, FN — II. Accuracy равна доле верных и скрывает провал на редком классе. Balanced accuracy усредняет recall по классам поровну, для двух классов это $(TPR+TNR)/2$.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{4.5 Precision, recall и F-мера}{q4.5}{\bfseries\color{Teal}4.5\quad Precision, recall и F-мера\par}\vspace{2pt}$P=TP/(TP+FP)$ отвечает за чистоту срабатываний, $R=TP/(TP+FN)$ — за долю найденных положительных. $F_\beta=(1+\beta^2)PR/(\beta^2P+R)$. При $\beta=1$ это гармоническое среднее. Если дороги пропуски, берут $\beta>1$, если ложные тревоги — $\beta<1$.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{4.6 Порог и ROC-AUC}{q4.6}{\bfseries\color{Teal}4.6\quad Порог и ROC-AUC\par}\vspace{2pt}Снижая порог, увеличиваем или сохраняем TPR и FPR. Precision часто падает, но не обязана. ROC строят по точкам $(FPR,TPR)$ при переборе порогов. AUC — вероятность поставить положительный объект выше отрицательного плюс половина вероятности ничьей. Случайный порядок даёт в среднем $0{,}5$. Кривые могут пересекаться.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{4.7 Многоклассовые метрики}{q4.7}{\bfseries\color{Teal}4.7\quad Многоклассовые метрики\par}\vspace{2pt}Считаем каждый класс против остальных. Macro усредняет метрики поровну, weighted — по численности классов, micro сначала суммирует TP, FP и FN. При одной метке micro-F1 равен accuracy. При дисбалансе используют веса классов или ресэмплинг на train. Удаление теряет данные, копирование усиливает риск переобучения.\par\end{minipage}
+
+\clearpage\section{SVM, PCA и ближайшие соседи}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{5.1 Разделимая выборка}{q5.1}{\bfseries\color{Teal}5.1\quad Разделимая выборка\par}\vspace{2pt}Если все $M_i>0$, умножение $w,b$ на растущий коэффициент приближает log-loss к нулю без конечного минимума. Отступ выборки — минимум отступов объектов. Максимизируем минимальное геометрическое расстояние, ставя границу между ближайшими проекциями классов. При $\min M_i=1$ ширина полосы $2/\|w\|$.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{5.2 Hard-margin SVM}{q5.2}{\bfseries\color{Teal}5.2\quad Hard-margin SVM\par}\vspace{2pt}Для меток $\pm1$ минимизируем $\|w\|^2/2$ при $y_i(w^\top x_i+b)\ge1$ для всех объектов. Уменьшение нормы расширяет полосу. Ближайшие точки на её краях имеют отступ 1 и задают положение разделителя. Это опорные векторы в геометрическом описании.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{5.3 Soft-margin и hinge}{q5.3}{\bfseries\color{Teal}5.3\quad Soft-margin и hinge\par}\vspace{2pt}Минимизируем $\|w\|^2/2+C\sum_i\xi_i$ при $M_i\ge1-\xi_i$, $\xi_i\ge0$. Оптимально $\xi_i=\max(0,\,1-M_i)$, что даёт hinge loss. При $\xi_i>1$ знак неверен. Чем больше $C$, тем дороже нарушения. Hinge имеет излом и обнуляется при $M\ge1$, логистическая потеря гладкая и остаётся положительной.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{5.4 Kernel trick}{q5.4}{\bfseries\color{Teal}5.4\quad Kernel trick\par}\vspace{2pt}Заменяем скалярное произведение ядром $K(x,z)=\langle\phi(x),\phi(z)\rangle$, чтобы получить нелинейную границу без явного построения всех новых признаков. Примеры — $x^\top z$, $(x^\top z+c)^d$ и гауссово ядро $\exp(-\gamma\|x-z\|^2)$.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{5.5 PCA через восстановление}{q5.5}{\bfseries\color{Teal}5.5\quad PCA через восстановление\par}\vspace{2pt}Для центрированной $X$ при $U^\top U=I$ ошибка $\|X-XUU^\top\|_F^2=\|X\|_F^2-\|XU\|_F^2$. Её минимум сохраняет максимум дисперсии. Берём собственные векторы ковариации с крупнейшими $\lambda$. Доля ошибки равна доле отброшенных $\lambda$. Стандартизация убирает влияние единиц измерения.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{5.6 Ближайшие соседи}{q5.6}{\bfseries\color{Teal}5.6\quad Ближайшие соседи\par}\vspace{2pt}kNN хранит выборку. Выбирают $k$, метрику и веса. Используют евклидово, манхэттенское расстояния и косинусное несходство. Для класса суммируют его веса и делят на общий вес, для регрессии берут взвешенное среднее. Вес может убывать с расстоянием или рангом. Важен масштаб координат.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{5.7 Индекс и k-d дерево}{q5.7}{\bfseries\color{Teal}5.7\quad Индекс и k-d дерево\par}\vspace{2pt}Перебор стоит $O(nd)$ на расстояния. Индекс заранее организует точки. k-d дерево делит по координате около медианы, в листе перебирает точки, при возврате проверяет другую ветвь, если та может улучшить ответ. Поиск точный, часто порядка $O(\log n)$ при малом $d$, в худшем случае просматривает всё. ANN допускает потерю соседей ради скорости.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{5.8 NSW и HNSW}{q5.8}{\bfseries\color{Teal}5.8\quad NSW и HNSW\par}\vspace{2pt}NSW при вставке ищет близкие вершины и соединяет с ними новую. По запросу движется по рёбрам к лучшим кандидатам. HNSW назначает случайные уровни, на редких верхних слоях быстро приближается к цели и уточняет поиск внизу. Так выбирают кандидатов для поиска, рекомендаций и биометрии.\par\end{minipage}
+
+\clearpage\section{Деревья и бэггинг}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{6.1 Как строится дерево}{q6.1}{\bfseries\color{Teal}6.1\quad Как строится дерево\par}\vspace{2pt}В каждом узле жадно выбирают признак и порог с максимальным снижением неоднородности и повторяют в потомках. Жёсткая маршрутизация меняется скачками, обычный градиент не даёт полезного направления. В листе выдают частоты или моду для классификации, среднее при MSE, медиану при MAE.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{6.2 Выбор разбиения}{q6.2}{\bfseries\color{Teal}6.2\quad Выбор разбиения\par}\vspace{2pt}Вычитаем из неоднородности родителя среднюю неоднородность детей с весами по их размерам. Максимум выигрыша задаёт разбиение. Для классификации используют Джини $1-\sum p_k^2$ или энтропию $-\sum p_k\log p_k$, для регрессии — MSE относительно среднего или MAE относительно медианы.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{6.3 Остановка и отсечение}{q6.3}{\bfseries\color{Teal}6.3\quad Остановка и отсечение\par}\vspace{2pt}Малые листья запоминают шум. Pre-pruning ограничивает глубину, число листьев, минимум объектов и выигрыш до разбиения. Post-pruning обрезает выращенное дерево. В CART минимизируют $R(T)+\alpha|\text{листья}|$. Большая $\alpha$ сильнее штрафует сложность. Критерий и число признаков в узле также настраивают.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{6.4 Параметры и пропуски}{q6.4}{\bfseries\color{Teal}6.4\quad Параметры и пропуски\par}\vspace{2pt}Дерево учит структуру, признаки, пороги и ответы листьев. Порядок значений важнее масштаба. CART заменяет недоступное правило похожим предикатом. C4.5 смешивает ответы ветвей по обучающим долям. CatBoost запрещает числовые пропуски либо помещает их ниже или выше известных значений.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{6.5 Смещение, разброс, шум}{q6.5}{\bfseries\color{Teal}6.5\quad Смещение, разброс, шум\par}\vspace{2pt}Ожидаемая MSE равна квадрату систематического смещения среднего прогноза плюс дисперсия прогнозов по обучающим выборкам плюс неустранимый шум. Глубокое дерево и малое $k$ обычно дают меньший bias и больший разброс. Сильная регуляризация, ограничение глубины и большое $k$ действуют наоборот.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{6.6 Индуктивное смещение}{q6.6}{\bfseries\color{Teal}6.6\quad Индуктивное смещение\par}\vspace{2pt}Это предположения, помогающие выбрать способ обобщения за пределами выборки. Линейная модель предполагает линейность, kNN — сходство ответов соседей, дерево — полезность порогов. L2 предпочитает малые веса, аугментация предполагает устойчивость метки к преобразованиям.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{6.7 Бутстрап и бэггинг}{q6.7}{\bfseries\color{Teal}6.7\quad Бутстрап и бэггинг\par}\vspace{2pt}Берут $n$ объектов с возвращением, обучают $B$ моделей независимо по процедуре и усредняют ответы. При одинаковой дисперсии $\sigma^2$ и корреляции $\rho$ дисперсия среднего равна $\sigma^2[\rho+(1-\rho)/B]$. При $\rho=0$ она падает в $B$ раз. Общее смещение остаётся. Особенно полезно для нестабильных деревьев.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{6.8 Случайный лес}{q6.8}{\bfseries\color{Teal}6.8\quad Случайный лес\par}\vspace{2pt}Бэггинг меняет обучающие строки, метод случайных подпространств фиксирует набор столбцов на дерево. Лес берёт бутстрап для каждого дерева и заново выбирает случайное подмножество признаков в каждом узле, снижая корреляцию. Настраивают число деревьев, глубину, минимум в листе и число признаков.\par\end{minipage}
+
+\clearpage\section{Бустинг и SHAP}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{7.1 Бустинг для MSE}{q7.1}{\bfseries\color{Teal}7.1\quad Бустинг для MSE\par}\vspace{2pt}Бэггинг и лес усредняют независимо обучаемые модели. Бустинг последовательно добавляет поправки. Для MSE начинаем со среднего, вычисляем $r_i=y_i-H(x_i)$, обучаем $h$ на остатках и обновляем $H\gets H+\eta h$. Координата вектора прогнозов соответствует объекту. Готовые слагаемые можно вычислять параллельно.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{7.2 AnyBoost}{q7.2}{\bfseries\color{Teal}7.2\quad AnyBoost\par}\vspace{2pt}В пространстве прогнозов $g_i=\partial L/\partial H_i$. При малом шаге изменение потерь примерно равно $\alpha\langle g,h\rangle$. Среди классификаторов одинаковой нормы выбираем $h_t$, максимизирующий $\langle-g,h\rangle$. Затем минимизируем $L(H+\alpha h_t)$ по шагу $\alpha$ и прибавляем выбранную поправку.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{7.3 AdaBoost}{q7.3}{\bfseries\color{Teal}7.3\quad AdaBoost\par}\vspace{2pt}Для $y,h\in\{-1,+1\}$ потеря $e^{-yH}$ даёт веса $w_i\propto e^{-y_iH_i}$. Минимизируем взвешенную ошибку $\varepsilon$, берём $\alpha=\tfrac12\ln[(1-\varepsilon)/\varepsilon]$. Домножаем веса на $e^{-\alpha y_i h_i}$ и нормируем. При $\varepsilon\ge1/2$ или нулевой ошибке останавливаемся. Ответ — знак суммы взвешенных классификаторов.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{7.4 Бустинг над деревьями}{q7.4}{\bfseries\color{Teal}7.4\quad Бустинг над деревьями\par}\vspace{2pt}Масштаб ответов дерева не ограничен, поэтому скалярное произведение можно наращивать простым растяжением. Вместо этого дерево приближает антиградиент по MSE. Для половины квадрата цель $y-H$, для MAE — знак остатка, для log-loss с $y\in\{0,\,1\}$ — $y-\sigma(H)$. Мелкие деревья дёшевы и нелинейны, сумма линейных моделей остаётся линейной.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{7.5 SHAP}{q7.5}{\bfseries\color{Teal}7.5\quad SHAP\par}\vspace{2pt}Вклад признака — средний прирост прогноза при его добавлении по всем порядкам включения. База плюс вклады в точности дают прогноз, отсутствующему в маске признаку приписывают ноль, при росте всех его предельных вкладов оценка не падает. Локально смотрят знак и размер, глобально — среднее $|\phi_j|$ и распределение вкладов.\par\end{minipage}
+
+\clearpage\section{Нейронные сети}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{8.1 Перцептрон и XOR}{q8.1}{\bfseries\color{Teal}8.1\quad Перцептрон и XOR\par}\vspace{2pt}При $y\in\{0,\,1\}$ предсказываем $\hat y=\mathbf1_{\{w^\top x+b>0\}}$. Поправка весов $\eta(y-\hat y)x$, сдвига — $\eta(y-\hat y)$. В XOR одинаковые метки лежат на противоположных углах квадрата, одной прямой их не разделить. Скрытые нейроны вычисляют OR и AND, выход берёт их разность.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{8.2 Полносвязный слой и MLP}{q8.2}{\bfseries\color{Teal}8.2\quad Полносвязный слой и MLP\par}\vspace{2pt}Для $d$ входов и $m$ выходов $z=Wx+b$ содержит $m(d+1)$ параметров. MLP чередует полносвязные слои и нелинейности. Без активаций композиция сводится к $W_2W_1x+W_2b_1+b_2$, одному аффинному преобразованию.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{8.3 Активации}{q8.3}{\bfseries\color{Teal}8.3\quad Активации\par}\vspace{2pt}Сигмоида даёт значения от 0 до 1, tanh — от $-1$ до 1 и центрирована относительно нуля. Обе требуют экспонент и насыщаются. ReLU равна $\max(0,\,z)$, проста, на положительной части сохраняет градиент, но на отрицательной он нулевой и нейрон может «умереть». Выход ReLU и сигмоиды не центрирован.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{8.4 Softmax и кросс-энтропия}{q8.4}{\bfseries\color{Teal}8.4\quad Softmax и кросс-энтропия\par}\vspace{2pt}Softmax превращает логиты в $q_k=e^{z_k}/\sum_j e^{z_j}$. Кросс-энтропия $-\sum p_k\ln q_k=H(P)+KL(P\Vert Q)$ для one-hot равна $-\ln q_y$. Минимизация соответствует максимизации правдоподобия верных классов. При фиксированной цели энтропия постоянна, при one-hot равна нулю.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{8.5 Backpropagation}{q8.5}{\bfseries\color{Teal}8.5\quad Backpropagation\par}\vspace{2pt}Прямой проход вычисляет и сохраняет активации и потерю. Обратный по цепному правилу переносит производные от выхода к входу, суммируя вклады ветвей. Для $z=Wa+b$ и $\delta=\partial L/\partial z$ получаем $\partial L/\partial W=\delta a^\top$, $\partial L/\partial b=\delta$. Параметры обновляет оптимизатор.\par\end{minipage}
+
+\clearpage\section{Регуляризация и оптимизация}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{9.1 Регуляризация и диагностика}{q9.1}{\bfseries\color{Teal}9.1\quad Регуляризация и диагностика\par}\vspace{2pt}Явная регуляризация добавляет в функционал штраф L1 или L2. Неявная меняет обучение при той же формуле потерь, например через раннюю остановку или аугментации. Рост ошибки валидации при падении обучающей указывает на переобучение. Обе высоки при недостаточной мощности, слишком сильном штрафе или плохой оптимизации.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{9.2 BatchNorm и LayerNorm}{q9.2}{\bfseries\color{Teal}9.2\quad BatchNorm и LayerNorm\par}\vspace{2pt}BN стабилизирует меняющиеся входы слоя. При обучении по каждому признаку берёт статистики батча, при инференсе — накопленные. Формула $\gamma(x-\mu)/\sqrt{\sigma^2+\varepsilon}+\beta$ позволяет выучить масштаб и сдвиг. LN нормирует признаки внутри отдельного объекта и не зависит от соседей по батчу.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{9.3 Dropout}{q9.3}{\bfseries\color{Teal}9.3\quad Dropout\par}\vspace{2pt}При обучении с вероятностью $p$ зануляем активацию, оставшиеся делим на $1-p$, сохраняя ожидание. При инференсе в inverted dropout ничего не меняем. Это снижает зависимость от отдельных нейронов. Часто применяют ближе к выходу, обычные плотные вычисления от зануления не дешевеют.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{9.4 Аугментация и TTA}{q9.4}{\bfseries\color{Teal}9.4\quad Аугментация и TTA\par}\vspace{2pt}Создаём варианты данных с прежней меткой. Для изображений подходят допустимые отражения, кадрирование и изменение яркости. В текстах применяют замены, перестановки и удаление слов, проверяя смысл. При TTA объединяют прогнозы нескольких преобразований одного тестового объекта ценой дополнительных вычислений.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{9.5 Шаг и инициализация}{q9.5}{\bfseries\color{Teal}9.5\quad Шаг и инициализация\par}\vspace{2pt}Слишком большой шаг вызывает колебания или расходимость, маленький замедляет обучение. Для Adam пробуют $3\cdot10^{-4}$–$10^{-3}$. Warmup плавно повышает шаг, затем его снижают. Случайные веса нарушают симметрию. Дисперсии Xavier $2/(d_{in}+d_{out})$ и He $2/d_{in}$ помогают сохранить масштаб сигнала для tanh и ReLU соответственно.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{9.6 Оптимизаторы}{q9.6}{\bfseries\color{Teal}9.6\quad Оптимизаторы\par}\vspace{2pt}SGD делает шаг $-\eta g$ по оценке градиента на мини-батче. Momentum накапливает направление, подавляя колебания. RMSProp делит градиент по каждой координате на корень из сглаженного квадрата с малой добавкой для устойчивости. Adam использует оба момента и корректирует их начальное смещение.\par\end{minipage}
+
+\clearpage\section{Текст и эмбеддинги}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{10.1 Задачи NLP и токены}{q10.1}{\bfseries\color{Teal}10.1\quad Задачи NLP и токены\par}\vspace{2pt}Классификация определяет тональность или несколько тегов, регрессия предсказывает цену по описанию. Есть также поиск, перевод, генерация и разметка сущностей. Разбиение по пробелам оставляет пунктуацию, правила по словам требуют большого словаря, символы удлиняют текст, подслова соединяют компактность с обработкой редких слов.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{10.2 Мешок слов}{q10.2}{\bfseries\color{Teal}10.2\quad Мешок слов\par}\vspace{2pt}Выбираем словарь, каждый документ заменяем счётчиками токенов. Теряются порядок и контекст, векторы разрежены и зависят от длины текста. Стемминг отсекает аффиксы, лемматизация приводит к словарной форме. Частые стоп-слова удаляют осторожно, поскольку «не» меняет смысл.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{10.3 n-граммы и TF-IDF}{q10.3}{\bfseries\color{Teal}10.3\quad n-граммы и TF-IDF\par}\vspace{2pt}n-грамма — последовательность из $n$ соседних токенов, сохраняющая локальный порядок. Редкие и слишком частые сочетания отбирают по частоте. Вес $\mathrm{tf}(t,d)\ln(N/\mathrm{df}(t))$ велик у слова, частого в данном документе и редкого среди $N$ документов корпуса.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{10.4 Word2vec}{q10.4}{\bfseries\color{Teal}10.4\quad Word2vec\par}\vspace{2pt}Сходные контексты указывают на сходный смысл. Skip-gram предсказывает соседей по центру, CBOW — центр по контексту. В скользящем окне обновляют входные и выходные векторы. Negative sampling отличает настоящую пару от нескольких случайных вместо нормировки по словарю. После обучения берут строки входной матрицы.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{10.5 Оценка эмбеддингов и DSSM}{q10.5}{\bfseries\color{Teal}10.5\quad Оценка эмбеддингов и DSSM\par}\vspace{2pt}Внутренне проверяют аналогии, соседей, корреляцию с людьми и кластеризацию, внешне — качество задачи с этими векторами. DSSM учит энкодеры сближать релевантные пары и раздвигать нерелевантные. Документы индексируют заранее, запрос кодируют при поиске и ищут ближайшие векторы.\par\end{minipage}
+
+\clearpage\section{Свёрточные сети и перенос обучения}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{11.1 Свёртка}{q11.1}{\bfseries\color{Teal}11.1\quad Свёртка\par}\vspace{2pt}Один фильтр проходит локальные окна с общими весами. Padding $P$ добавляет рамку, stride $S$ задаёт шаг. По оси получаем $\lfloor(N+2P-K)/S\rfloor+1$ позиций. Для входа $3\times32\times32$, десяти ядер $5\times5$, $P=2$, $S=1$ выход $10\times32\times32$, параметров $10(3\cdot25+1)=760$.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{11.2 Рецептивное поле и пулинг}{q11.2}{\bfseries\color{Teal}11.2\quad Рецептивное поле и пулинг\par}\vspace{2pt}Рецептивное поле — часть входа, влияющая на данный выход. Две свёртки $3\times3$ с шагом 1 видят $5\times5$. Max или average pooling сжимает окна без смешивания каналов. Типичная сеть чередует свёртки, активации и уменьшение разрешения. GAP сводит каждую карту к среднему, затем идёт классификатор.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{11.3 Перенос обучения}{q11.3}{\bfseries\color{Teal}11.3\quad Перенос обучения\par}\vspace{2pt}Ранние слои выделяют края и цвета, глубокие — части объектов. При малом похожем наборе замораживают основу и учат голову. При большем размораживают последние слои. Чем дальше домен, тем больше адаптации требуется. При малых данных полезны ранние признаки, при больших можно настроить всю сеть с малым шагом.\par\end{minipage}
+
+\clearpage\section{Объяснение моделей}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{12.1 Объяснимость}{q12.1}{\bfseries\color{Teal}12.1\quad Объяснимость\par}\vspace{2pt}Объяснения помогают проверять ошибки и доверие к прогнозу. Бывают прозрачные модели и post-hoc методы, зависящие от модели и универсальные, глобальные и локальные. В линейной регрессии $w_j$ — изменение прогноза при увеличении $x_j$ на единицу при прочих равных. Масштаб учитывает $w_js_{x_j}/s_y$. Причинность отсюда не следует.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{12.2 MDI, permutation и drop-column}{q12.2}{\bfseries\color{Teal}12.2\quad MDI, permutation и drop-column\par}\vspace{2pt}MDI складывает взвешенные выигрыши разбиений дерева, предпочитая признаки с большим выбором порогов. PI измеряет падение качества готовой модели после перемешивания столбца. Drop-column переобучает без него и показывает, можно ли компенсировать потерю. Коррелированные признаки затрудняют интерпретацию.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{12.3 ICE, PDP и ALE}{q12.3}{\bfseries\color{Teal}12.3\quad ICE, PDP и ALE\par}\vspace{2pt}ICE меняет один признак отдельного объекта, PDP усредняет эти линии. При корреляции PDP может оценивать невозможные комбинации. ALE усредняет локальные разности в интервалах и накапливает их, уменьшая экстраполяцию. Противоположные эффекты разных групп могут взаимно погаситься и в ALE.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{12.4 LIME и Grad-CAM}{q12.4}{\bfseries\color{Teal}12.4\quad LIME и Grad-CAM\par}\vspace{2pt}LIME изменяет объект, получает ответы модели и приближает их простой моделью с большим весом близких соседей и штрафом за сложность. Результат зависит от ширины окрестности и случайных возмущений. Grad-CAM взвешивает карты CNN средними градиентами оценки класса и выделяет области с положительным вкладом.\par\end{minipage}
+
+\clearpage\section{Обучение без учителя}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{13.1 Проклятие размерности}{q13.1}{\bfseries\color{Teal}13.1\quad Проклятие размерности\par}\vspace{2pt}Число ячеек сетки растёт экспоненциально, объём концентрируется около границ, доля вписанного шара падает. Для случайных независимых координат ближайшие и дальние расстояния становятся относительно похожими. Из-за этого хуже различаются соседи, центры, плотности и ядерные сходства.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{13.2 Многообразие}{q13.2}{\bfseries\color{Teal}13.2\quad Многообразие\par}\vspace{2pt}Данные в $D$ координатах могут лежать около поверхности, локально задаваемой $d$ независимыми параметрами. Это внутренняя размерность. Для окружности $d=1$, для свёрнутого листа $d=2$. У лица из 4096 пикселей при изменении только поворота, наклона и освещения $d=3$.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{13.3 PCA и TwoNN}{q13.3}{\bfseries\color{Teal}13.3\quad PCA и TwoNN\par}\vspace{2pt}PCA считает, сколько линейных компонент объясняют, например, $90\%$ дисперсии. Изгиб завышает такую оценку. TwoNN использует двух соседей каждой точки, $\widehat d=N/\sum_i\ln(r_{2i}/r_{1i})$. Объём растёт как $r^d$, поэтому при большом $d$ радиусы относительно близки. Дубликаты и шум мешают.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{13.4 Isomap}{q13.4}{\bfseries\color{Teal}13.4\quad Isomap\par}\vspace{2pt}Геодезическое расстояние измеряется по поверхности. Строим граф ближайших соседей с евклидовыми весами, считаем кратчайшие пути между всеми парами и передаём расстояния в MDS. Слишком малое $k$ разрывает граф, большое создаёт короткие пути между витками.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{13.5 SNE и t-SNE}{q13.5}{\bfseries\color{Teal}13.5\quad SNE и t-SNE\par}\vspace{2pt}SNE сохраняет условные вероятности соседства, минимизируя сумму KL. t-SNE симметризует сходства и использует тяжёлые хвосты Стьюдента на карте, уменьшая скученность. Perplexity $2^H$ задаёт эффективное число соседей, часто 30. Площади, расстояния между группами и число островов ненадёжны, даже шум образует группы.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{13.6 k-means}{q13.6}{\bfseries\color{Teal}13.6\quad k-means\par}\vspace{2pt}При заданном $k$ назначаем точки ближайшим центрам, затем заменяем центры средними. Сумма квадратов расстояний до своих центров не возрастает. Используют k-means++, несколько стартов, локоть и силуэт. Алгоритм чувствителен к масштабу и выбросам, плохо описывает кольца и вытянутые группы.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{13.7 Иерархическая кластеризация}{q13.7}{\bfseries\color{Teal}13.7\quad Иерархическая кластеризация\par}\vspace{2pt}От отдельных точек идём к одному кластеру, соединяя ближайшие группы. Высота слияния на дендрограмме отражает критерий, горизонтальный срез даёт разбиение. Single берёт минимум расстояний, complete — максимум, average — среднее, Ward — наименьший прирост суммы квадратов.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{13.8 DBSCAN}{q13.8}{\bfseries\color{Teal}13.8\quad DBSCAN\par}\vspace{2pt}Ядро имеет в радиусе $\varepsilon$ хотя бы $m$ объектов, включая себя. Неядровая точка рядом с ядром — граница, остальные — шум. Расширяем кластер через соседние ядра, добавляя их границы без дальнейшего раскрытия. Число групп заранее не нужно, разная плотность мешает выбрать единый радиус.\par\end{minipage}
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\pdfbookmark[2]{13.9 Качество кластеризации}{q13.9}{\bfseries\color{Teal}13.9\quad Качество кластеризации\par}\vspace{2pt}Силуэт $(b-a)/\max(a,\,b)$ лежит от $-1$ до 1. Здесь $a$ — средняя дистанция до своих, $b$ — минимальная средняя до чужой группы. При известных метках однородность $h$ требует чистых кластеров, полнота $c$ — целых классов. $V=2hc/(h+c)$ объединяет оба свойства, все три оценки лежат от 0 до 1.\par\end{minipage}
+
+\end{document}
